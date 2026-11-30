@@ -169,6 +169,7 @@ func (m *Model) Update(msg tea.Msg) (section.Section, tea.Cmd) {
 	}
 
 	search, searchCmd := m.SearchBar.Update(msg)
+	m.Table.SetRows(m.BuildRows())
 	m.SearchBar = search
 
 	prompt, promptCmd := m.PromptConfirmationBox.Update(msg)
@@ -207,6 +208,7 @@ func GetSectionColumns(
 		dLayout.Comments,
 		sLayout.Comments,
 	)
+	linkedPrsLayout := config.MergeColumnConfigs(dLayout.LinkedPrs, sLayout.LinkedPrs)
 	reactionsLayout := config.MergeColumnConfigs(
 		dLayout.Reactions,
 		sLayout.Reactions,
@@ -239,13 +241,18 @@ func GetSectionColumns(
 			Hidden: assigneesLayout.Hidden,
 		},
 		{
+			Title:  constants.OpenIcon,
+			Width:  linkedPrsLayout.Width,
+			Hidden: linkedPrsLayout.Hidden,
+		},
+		{
 			Title:  constants.CommentsIcon,
-			Width:  &issueNumCommentsCellWidth,
+			Width:  commentsLayout.Width,
 			Hidden: commentsLayout.Hidden,
 		},
 		{
 			Title:  "",
-			Width:  &issueNumCommentsCellWidth,
+			Width:  reactionsLayout.Width,
 			Hidden: reactionsLayout.Hidden,
 		},
 		{
@@ -263,9 +270,10 @@ func GetSectionColumns(
 
 func (m Model) BuildRows() []table.Row {
 	var rows []table.Row
-	for _, currIssue := range m.Issues {
+	currItem := m.Table.GetCurrItem()
+	for i, currIssue := range m.Issues {
 		issueModel := issuerow.Issue{Ctx: m.Ctx, Data: currIssue, ShowAuthorIcon: m.ShowAuthorIcon}
-		rows = append(rows, issueModel.ToTableRow())
+		rows = append(rows, issueModel.ToTableRow(currItem == i))
 	}
 
 	if rows == nil {

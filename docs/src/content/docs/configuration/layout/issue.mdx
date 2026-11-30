@@ -27,8 +27,9 @@ By default, Issue views display the following columns in the order they're liste
 1. [`repo`] with a width of 15 columns.
 1. [`title`], set to grow to fill available space.
 1. [`creator`] with a width of 10 columns.
-1. [`comments`] with a width of 3 columns.
-1. [`reactions`] with a width of 3 columns.
+1. [`linkedPrs`] with a width of 3 columns.
+1. [`comments`] with a width of 5 columns.
+1. [`reactions`] with a width of 6 columns.
 
 <Aside type="caution" title="Watch out!">
   Even though the `state`, `title`, `comments`, and `reactions` settings
@@ -44,6 +45,7 @@ By default, Issue views display the following columns in the order they're liste
 [`repo`]:         #issues-repo-column
 [`title`]:        #issues-title-column
 [`creator`]:       #issues-creator-column
+[`linkedPrs`]:          #issue-linked-prs-column
 [`comments`]:           #issues-comments-column
 [`reactions`]:        #issues-reactions-column
 
@@ -57,6 +59,8 @@ creator:
   width: 10
 repo:
   width: 15
+type:
+  width: 9
 updatedAt:
   width: 7
 ```
@@ -107,13 +111,17 @@ The heading for this column is <NerdFontIcon icon="nf-oct-repo"/>
 | :------- | :--- | :--------------------------------------------------- |
 | `title`  | yaml | <Code code={`grow: true`} lang="yaml" frame="none"/> |
 
-This column displays the Issue's number followed by its title. This column is always displayed
+This column displays the Issue's number followed by its title. If the Issue has a [type], like
+`Bug`, `Feature`, or `Task`, the title starts with a pill showing the type, in the color the type
+has on GitHub. This column is always displayed
 unless you set [`hidden`] to `false`. By default, it grows to fill the available space
 in the terminal after accounting for other column widths.
 
 The heading for this column is `Title`.
 
 The [`theme.colors.text.primary`] setting defines the issue number's color.
+
+[type]: https://docs.github.com/en/issues/tracking-your-work-with-issues/configuring-issues/managing-issue-types-in-an-organization
 
 [`hidden`]: /configuration/layout/options#hide-column
 [`theme.colors.text.primary`]: /configuration/theme#primary-text-color
@@ -146,13 +154,26 @@ This column displays the usernames for the people assigned to the Issue.
 
 The heading for this column is `Assignees`.
 
+## Issue Linked PRs Column
+
+| Property    | Type | Default                                            |
+| :---------- | :--- | :------------------------------------------------- |
+| `linkedPrs` | yaml | <Code code={`width: 3`} lang="yaml" frame="none"/> |
+
+This column displays the number of open and merged PRs that will close the Issue when merged,
+or that closed it. The number is in the open-PR color if any of those PRs is open and not a
+draft, in the faint text color if the only open ones are drafts, and otherwise in the merged-PR
+color. It shows `—` for an Issue with no linked PRs.
+
+The heading for this column is <NerdFontIcon icon="nf-oct-git_pull_request"/>.
+
 ## Issue Comments Column
 
 | Property   | Type | Default                                            |
 | :--------- | :--- | :------------------------------------------------- |
-| `comments` | yaml | <Code code={`width: 3`} lang="yaml" frame="none"/> |
+| `comments` | yaml | <Code code={`width: 5`} lang="yaml" frame="none"/> |
 
-This column displays the count of comments on the issue as an integer.
+This column displays the count of comments on the issue as an integer, or `—` if it has none.
 
 The heading for this column is <NerdFontIcon icon="nf-oct-comment_discussion"/>
 
@@ -160,7 +181,7 @@ The heading for this column is <NerdFontIcon icon="nf-oct-comment_discussion"/>
 
 | Property    | Type | Default                                            |
 | :---------- | :--- | :------------------------------------------------- |
-| `reactions` | yaml | <Code code={`width: 3`} lang="yaml" frame="none"/> |
+| `reactions` | yaml | <Code code={`width: 6`} lang="yaml" frame="none"/> |
 
 This column displays the count of all reactions on the issue as an integer.
 

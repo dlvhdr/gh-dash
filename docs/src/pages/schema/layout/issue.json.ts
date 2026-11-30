@@ -116,6 +116,20 @@ export function GET() {
             hidden: true,
           },
         },
+        linkedPrs: {
+          title: "Issue Linked PRs Column",
+          description:
+            "Defines options for the linked PRs column in an issue section.",
+          type: "object",
+          oneOf: [
+            {
+              $ref: "./options.json",
+            },
+          ],
+          default: {
+            width: 3,
+          },
+        },
         comments: {
           title: "Issue Comments Column",
           description:
@@ -126,6 +140,9 @@ export function GET() {
               $ref: "./options.json",
             },
           ],
+          default: {
+            width: 5,
+          },
         },
         reactions: {
           title: "Issue Reactions Column",
@@ -137,6 +154,9 @@ export function GET() {
               $ref: "./options.json",
             },
           ],
+          default: {
+            width: 6,
+          },
         },
       },
     }),

@@ -64,6 +64,10 @@ defaults:
         hidden: true
       lines:
         width: 15
+      linkedIssues:
+        width: 3
+      conflicts:
+        width: 3
     issues:
       updatedAt:
         width: 5
@@ -71,6 +75,12 @@ defaults:
         width: 5
       repo:
         width: 15
+      linkedPrs:
+        width: 3
+      comments:
+        width: 5
+      reactions:
+        width: 6
       creator:
         width: 10
       creatorIcon:

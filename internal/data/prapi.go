@@ -98,6 +98,12 @@ type PullRequestData struct {
 	Commits          LastCommitStatus `graphql:"commits(last: 1)"`
 	Labels           PRLabels         `graphql:"labels(first: 6)"`
 	MergeStateStatus MergeStateStatus `graphql:"mergeStateStatus"`
+	// LinkedIssues is the issues the PR will close when merged, or that it closed.
+	LinkedIssues LinkedIssues `graphql:"closingIssuesReferences"`
+}
+
+type LinkedIssues struct {
+	TotalCount int
 }
 
 type LastCommitStatus struct {
@@ -298,16 +304,31 @@ type Reviews struct {
 	Nodes      []Review
 }
 
+type ReviewThreadWithComments struct {
+	Id           string
+	IsOutdated   bool
+	IsResolved   bool
+	OriginalLine int
+	StartLine    int
+	Line         int
+	Path         string
+	Comments     ReviewComments `graphql:"comments(first: 20)"`
+}
+
 type ReviewThreadsWithComments struct {
-	Nodes []struct {
-		Id           string
-		IsOutdated   bool
-		OriginalLine int
-		StartLine    int
-		Line         int
-		Path         string
-		Comments     ReviewComments `graphql:"comments(first: 20)"`
+	Nodes []ReviewThreadWithComments
+}
+
+// UnresolvedCount is the number of the PR's review threads that aren't resolved, outdated ones included -- out of the
+// last 50 threads, which is all the enriched query fetches.
+func (t ReviewThreadsWithComments) UnresolvedCount() int {
+	count := 0
+	for _, thread := range t.Nodes {
+		if !thread.IsResolved {
+			count++
+		}
 	}
+	return count
 }
 
 type ChangedFile struct {

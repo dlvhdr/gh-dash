@@ -5,8 +5,10 @@ import (
 	"strings"
 
 	"charm.land/lipgloss/v2"
+	"charm.land/lipgloss/v2/compat"
 
 	"github.com/dlvhdr/gh-dash/v4/internal/data"
+	"github.com/dlvhdr/gh-dash/v4/internal/tui/common"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/components"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/components/table"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/context"
@@ -19,13 +21,14 @@ type Issue struct {
 	ShowAuthorIcon bool
 }
 
-func (issue *Issue) ToTableRow() table.Row {
+func (issue *Issue) ToTableRow(isSelected bool) table.Row {
 	return table.Row{
 		issue.renderStatus(),
 		issue.renderRepoName(),
-		issue.renderTitle(),
+		issue.renderTitle(isSelected),
 		issue.renderOpenedBy(),
 		issue.renderAssignees(),
+		issue.renderLinkedPrs(),
 		issue.renderNumComments(),
 		issue.renderNumReactions(),
 		issue.renderUpdateAt(),
@@ -68,13 +71,28 @@ func (issue *Issue) renderRepoName() string {
 	return issue.getTextStyle().Render(repoName)
 }
 
-func (issue *Issue) renderTitle() string {
-	return components.RenderIssueTitle(
+// renderTitle renders the issue's title -- after a pill with the issue's type, in the type's color, if it has one.
+func (issue *Issue) renderTitle(isSelected bool) string {
+	title := components.RenderIssueTitle(
 		issue.Ctx,
 		issue.Data.State,
 		issue.Data.Title,
 		issue.Data.Number,
 	)
+	if issue.Data.IssueType == nil {
+		return title
+	}
+
+	// The pill ends with a reset, which would clear a selected row's background behind the title -- so on a selected
+	// row, its caps get that background, and it's turned back on after the pill.
+	pillStyle := issue.Ctx.Styles.PrView.PillStyle
+	after := ""
+	if isSelected {
+		bg := issue.Ctx.Theme.SelectedBackground
+		pillStyle = pillStyle.BorderLeftBackground(bg).BorderRightBackground(bg)
+		after = common.StylePrefix(lipgloss.NewStyle().Background(bg))
+	}
+	return common.RenderIssueTypePill(*issue.Data.IssueType, pillStyle) + after + " " + title
 }
 
 func (issue *Issue) renderOpenedBy() string {
@@ -97,10 +115,37 @@ func (issue *Issue) renderStatus() string {
 	}
 }
 
+// LinkedPrsColor is the color for the issue's linked PRs: the color of the state their State() sums up to.
+func (issue *Issue) LinkedPrsColor() compat.AdaptiveColor {
+	switch issue.Data.LinkedPrs.State() {
+	case "OPEN":
+		return issue.Ctx.Styles.Colors.OpenPR
+	case "DRAFT":
+		return issue.Ctx.Theme.FaintText
+	default:
+		return issue.Ctx.Styles.Colors.MergedPR
+	}
+}
+
+// renderLinkedPrs renders the number of PRs linked to the issue, in LinkedPrsColor() -- or the empty-cell placeholder,
+// if it has none.
+func (issue *Issue) renderLinkedPrs() string {
+	count := issue.Data.LinkedPrs.TotalCount
+	if count == 0 {
+		return components.RenderEmptyCell(issue.Ctx)
+	}
+	return lipgloss.NewStyle().Foreground(issue.LinkedPrsColor()).Render(fmt.Sprintf("%d", count))
+}
+
+// renderNumComments renders the number of comments on the issue -- or the empty-cell placeholder, if it has none.
 func (issue *Issue) renderNumComments() string {
-	return issue.getTextStyle().Render(fmt.Sprintf("%d", issue.Data.Comments.TotalCount))
+	if issue.Data.Comments.TotalCount == 0 {
+		return components.RenderEmptyCell(issue.Ctx)
+	}
+	return issue.getTextStyle().Render(components.FormatNumber(issue.Data.Comments.TotalCount))
 }
 
 func (issue *Issue) renderNumReactions() string {
-	return issue.getTextStyle().Render(fmt.Sprintf("%d", issue.Data.Reactions.TotalCount))
+	return issue.getTextStyle().
+		Render(components.FormatNumber(issue.Data.Reactions.TotalCount))
 }
