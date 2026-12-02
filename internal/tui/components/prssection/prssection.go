@@ -278,6 +278,7 @@ func GetSectionColumns(
 	linesLayout := config.MergeColumnConfigs(dLayout.Lines, sLayout.Lines)
 	linkedIssuesLayout := config.MergeColumnConfigs(dLayout.LinkedIssues, sLayout.LinkedIssues)
 	conflictsLayout := config.MergeColumnConfigs(dLayout.Conflicts, sLayout.Conflicts)
+	commitsLayout := config.MergeColumnConfigs(dLayout.Commits, sLayout.Commits)
 
 	if !ctx.Config.Theme.Ui.Table.Compact {
 		return []table.Column{
@@ -331,6 +332,11 @@ func GetSectionColumns(
 				Title:  constants.ConflictIcon,
 				Width:  conflictsLayout.Width,
 				Hidden: conflictsLayout.Hidden,
+			},
+			{
+				Title:  constants.CommitIcon,
+				Width:  commitsLayout.Width,
+				Hidden: commitsLayout.Hidden,
 			},
 			{
 				Title:  "",
@@ -411,6 +417,11 @@ func GetSectionColumns(
 			Title:  constants.ConflictIcon,
 			Width:  conflictsLayout.Width,
 			Hidden: conflictsLayout.Hidden,
+		},
+		{
+			Title:  constants.CommitIcon,
+			Width:  commitsLayout.Width,
+			Hidden: commitsLayout.Hidden,
 		},
 		{
 			Title:  "",
