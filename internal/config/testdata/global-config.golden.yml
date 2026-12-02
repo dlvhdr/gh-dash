@@ -77,6 +77,8 @@ defaults:
         width: 3
       conflicts:
         width: 3
+      commits:
+        width: 5
     issues:
       updatedAt:
         width: 5

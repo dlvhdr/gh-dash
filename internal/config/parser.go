@@ -165,6 +165,7 @@ type PrsLayoutConfig struct {
 	NumComments  ColumnConfig `yaml:"numComments,omitempty"`
 	LinkedIssues ColumnConfig `yaml:"linkedIssues,omitempty"`
 	Conflicts    ColumnConfig `yaml:"conflicts,omitempty"`
+	Commits      ColumnConfig `yaml:"commits,omitempty"`
 }
 
 type IssuesLayoutConfig struct {
@@ -398,6 +399,9 @@ func (parser ConfigParser) getDefaultConfig() Config {
 					},
 					Conflicts: ColumnConfig{
 						Width: utils.IntPtr(3),
+					},
+					Commits: ColumnConfig{
+						Width: utils.IntPtr(5),
 					},
 				},
 				Issues: IssuesLayoutConfig{

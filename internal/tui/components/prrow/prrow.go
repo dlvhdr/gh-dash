@@ -67,6 +67,16 @@ func (pr *PullRequest) UnresolvedThreads() int {
 	return pr.Data.Enriched.ReviewThreads.UnresolvedCount()
 }
 
+// renderCommits renders the number of commits in the PR -- or the empty-cell placeholder, if it isn't known.
+func (pr *PullRequest) renderCommits() string {
+	if pr.Data == nil || pr.Data.Primary == nil || pr.Data.Primary.Commits.TotalCount == 0 {
+		return components.RenderEmptyCell(pr.Ctx)
+	}
+	return pr.Ctx.Styles.Common.FaintTextStyle.Render(
+		components.FormatNumber(pr.Data.Primary.Commits.TotalCount),
+	)
+}
+
 // renderNumComments renders the number of the PR's comments and review threads -- or the empty-cell placeholder, if
 // it has none. If any of those threads are unresolved, their number comes first, in the warning color: "1/5" is 1
 // unresolved thread out of 5 comments and threads.
@@ -454,6 +464,7 @@ func (pr *PullRequest) ToTableRow(isSelected bool) table.Row {
 			pr.renderReviewStatus(),
 			pr.renderCiStatus(),
 			pr.renderConflicts(),
+			pr.renderCommits(),
 			pr.RenderLines(isSelected),
 			pr.renderUpdateAt(),
 			pr.renderCreatedAt(),
@@ -473,6 +484,7 @@ func (pr *PullRequest) ToTableRow(isSelected bool) table.Row {
 		pr.renderReviewStatus(),
 		pr.renderCiStatus(),
 		pr.renderConflicts(),
+		pr.renderCommits(),
 		pr.RenderLines(isSelected),
 		pr.renderUpdateAt(),
 		pr.renderCreatedAt(),
