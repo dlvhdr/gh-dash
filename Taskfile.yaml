@@ -121,18 +121,43 @@ tasks:
 
   test:one:
     desc: Run a test
+    env:
+      DEBUG: true
     cmds:
-      - gotip
+      - gotip -- -count=1
 
   test:rerun:
     cmds:
-      - gotip --rerun
+      - gotip --rerun -- -count=1
     desc: Rerun the last test
 
   test:
     desc: Run tests
     cmds:
       - prism test {{.CLI_ARGS}} ./...
+
+  test:steep:one:
+    desc: Run a steep test
+    env:
+      STEEP_EXPORT_MODE: always
+      STEEP_EXPORT_DIR: ./.artifacts
+      DEBUG: true
+    cmds:
+      - gotip -- -count=1
+
+  test:steep:rerun:
+    desc: Re-run a steep test
+    env:
+      STEEP_EXPORT_MODE: always
+      STEEP_EXPORT_DIR: ./.artifacts
+      DEBUG: true
+    cmds:
+      - gotip --rerun -- -count=1
+
+  test:steep:inspect:
+    desc: Inspect a steep cast file
+    cmds:
+      - open https://inspector.getsteep.dev/
 
   fmt:
     desc: Run gofumpt
