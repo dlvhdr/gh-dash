@@ -246,3 +246,42 @@ func TestNotificationDataGetUrl(t *testing.T) {
 		})
 	}
 }
+
+func TestNotificationsQuery(t *testing.T) {
+	tests := []struct {
+		name      string
+		readState NotificationReadState
+		done      bool
+		expected  string
+	}{
+		{
+			name:      "unread inbox leaves out done notifications",
+			readState: NotificationStateUnread,
+			expected:  "per_page=20&page=2&is_done=false",
+		},
+		{
+			name:      "read inbox includes read notifications, but not done ones",
+			readState: NotificationStateRead,
+			expected:  "per_page=20&page=2&all=true&is_done=false",
+		},
+		{
+			name:      "whole inbox includes read notifications, but not done ones",
+			readState: NotificationStateAll,
+			expected:  "per_page=20&page=2&all=true&is_done=false",
+		},
+		{
+			name:      "done notifications need all=true",
+			readState: NotificationStateUnread,
+			done:      true,
+			expected:  "per_page=20&page=2&all=true&is_done=true",
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := notificationsQuery(20, 2, tt.readState, tt.done); got != tt.expected {
+				t.Errorf("notificationsQuery() = %q, want %q", got, tt.expected)
+			}
+		})
+	}
+}
