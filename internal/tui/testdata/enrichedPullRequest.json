@@ -1,0 +1,478 @@
+{
+  "data": {
+    "resource": {
+      "url": "https://github.com/dlvhdr/gh-dash/pull/998",
+      "number": 998,
+      "title": "feat: sync notifications’ done state with GitHub",
+      "body": "GitHub’s Notifications API now has an actual `is_done` parameter!\r\n\r\nSo now our notifications queries pass `is_done=false`, and that makes GitHub omit every notification marked Done — regardless of whether you marked it Done using the GH web UI, or marked it Done using gh-dash. And that lets us yank our local-done-store hack, which could never do more than just hide only those notifications you marked Done in gh-dash itself — but not any you may have marked Done using the GH web UI. And if you try an `is:done` filter, that’ll now actually list notifications marked Done.\r\n\r\n**Note:** Marking a notification Done also removes its bookmark. Bookmarked notifications are fetched by thread ID — which `is_done` doesn’t reach.\r\n\r\nFixes https://github.com/dlvhdr/gh-dash/issues/997\r\n\r\n- [x] I have read the [Contributing](../CONTRIBUTING.md) and the strict [No-AI Policy](../AI_POLICY.md) guides.\r\n",
+      "state": "OPEN",
+      "isDraft": false,
+      "author": {
+        "login": "sideshowbarker"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "updatedAt": "2026-12-12T12:12:10Z",
+      "createdAt": "2026-12-12T11:12:53Z",
+      "mergeable": "MERGEABLE",
+      "reviewDecision": null,
+      "additions": 268,
+      "deletions": 732,
+      "headRefName": "feat/notifications-is-done",
+      "baseRefName": "main",
+      "headRepository": {
+        "name": "gh-dash"
+      },
+      "headRef": {
+        "name": "feat/notifications-is-done"
+      },
+      "labels": {
+        "nodes": []
+      },
+      "assignees": {
+        "nodes": []
+      },
+      "repository": {
+        "name": "gh-dash",
+        "owner": {
+          "login": "dlvhdr"
+        },
+        "nameWithOwner": "dlvhdr/gh-dash",
+        "isArchived": false,
+        "branchProtectionRules": {
+          "nodes": []
+        }
+      },
+      "commits": {
+        "nodes": [
+          {
+            "commit": {
+              "deployments": {
+                "nodes": []
+              },
+              "commitUrl": "https://github.com/dlvhdr/gh-dash/commit/685fc3b166806614f424ab8fb78b6340a72e4ef0",
+              "statusCheckRollup": {
+                "state": "SUCCESS",
+                "contexts": {
+                  "totalCount": 3,
+                  "checkRunCount": 3,
+                  "checkRunCountsByState": [
+                    {
+                      "count": 0,
+                      "state": "ACTION_REQUIRED"
+                    },
+                    {
+                      "count": 0,
+                      "state": "CANCELLED"
+                    },
+                    {
+                      "count": 0,
+                      "state": "COMPLETED"
+                    },
+                    {
+                      "count": 0,
+                      "state": "FAILURE"
+                    },
+                    {
+                      "count": 0,
+                      "state": "IN_PROGRESS"
+                    },
+                    {
+                      "count": 0,
+                      "state": "NEUTRAL"
+                    },
+                    {
+                      "count": 0,
+                      "state": "PENDING"
+                    },
+                    {
+                      "count": 0,
+                      "state": "QUEUED"
+                    },
+                    {
+                      "count": 0,
+                      "state": "SKIPPED"
+                    },
+                    {
+                      "count": 0,
+                      "state": "STALE"
+                    },
+                    {
+                      "count": 0,
+                      "state": "STARTUP_FAILURE"
+                    },
+                    {
+                      "count": 3,
+                      "state": "SUCCESS"
+                    },
+                    {
+                      "count": 0,
+                      "state": "TIMED_OUT"
+                    },
+                    {
+                      "count": 0,
+                      "state": "WAITING"
+                    }
+                  ],
+                  "statusContextCount": 0,
+                  "statusContextCountsByState": [
+                    {
+                      "count": 0,
+                      "state": "EXPECTED"
+                    },
+                    {
+                      "count": 0,
+                      "state": "ERROR"
+                    },
+                    {
+                      "count": 0,
+                      "state": "FAILURE"
+                    },
+                    {
+                      "count": 0,
+                      "state": "PENDING"
+                    },
+                    {
+                      "count": 0,
+                      "state": "SUCCESS"
+                    }
+                  ],
+                  "nodes": [
+                    {
+                      "__typename": "CheckRun",
+                      "name": "Build",
+                      "status": "COMPLETED",
+                      "conclusion": "SUCCESS",
+                      "checkSuite": {
+                        "creator": {
+                          "login": "sideshowbarker"
+                        },
+                        "workflowRun": {
+                          "workflow": {
+                            "name": "build"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "__typename": "CheckRun",
+                      "name": "Lint",
+                      "status": "COMPLETED",
+                      "conclusion": "SUCCESS",
+                      "checkSuite": {
+                        "creator": {
+                          "login": "sideshowbarker"
+                        },
+                        "workflowRun": {
+                          "workflow": {
+                            "name": "lint"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "__typename": "CheckRun",
+                      "name": "Test",
+                      "status": "COMPLETED",
+                      "conclusion": "SUCCESS",
+                      "checkSuite": {
+                        "creator": {
+                          "login": "sideshowbarker"
+                        },
+                        "workflowRun": {
+                          "workflow": {
+                            "name": "test"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "checkSuites": {
+                "totalCount": 5,
+                "nodes": [
+                  {
+                    "status": "COMPLETED",
+                    "conclusion": "STARTUP_FAILURE",
+                    "app": {
+                      "name": "GitHub Actions"
+                    },
+                    "workflowRun": {
+                      "workflow": {
+                        "name": "OctoGuide"
+                      }
+                    },
+                    "checkRuns": {
+                      "totalCount": 0
+                    }
+                  },
+                  {
+                    "status": "COMPLETED",
+                    "conclusion": "SUCCESS",
+                    "app": {
+                      "name": "GitHub Actions"
+                    },
+                    "workflowRun": {
+                      "workflow": {
+                        "name": "lint"
+                      }
+                    },
+                    "checkRuns": {
+                      "totalCount": 1
+                    }
+                  },
+                  {
+                    "status": "COMPLETED",
+                    "conclusion": "SUCCESS",
+                    "app": {
+                      "name": "GitHub Actions"
+                    },
+                    "workflowRun": {
+                      "workflow": {
+                        "name": "test"
+                      }
+                    },
+                    "checkRuns": {
+                      "totalCount": 1
+                    }
+                  },
+                  {
+                    "status": "COMPLETED",
+                    "conclusion": "SUCCESS",
+                    "app": {
+                      "name": "GitHub Actions"
+                    },
+                    "workflowRun": {
+                      "workflow": {
+                        "name": "build"
+                      }
+                    },
+                    "checkRuns": {
+                      "totalCount": 1
+                    }
+                  },
+                  {
+                    "status": "COMPLETED",
+                    "conclusion": "STARTUP_FAILURE",
+                    "app": {
+                      "name": "GitHub Actions"
+                    },
+                    "workflowRun": {
+                      "workflow": {
+                        "name": "OctoGuide"
+                      }
+                    },
+                    "checkRuns": {
+                      "totalCount": 0
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "totalCount": 1
+      },
+      "allCommits": {
+        "nodes": [
+          {
+            "commit": {
+              "abbreviatedOid": "685fc3b",
+              "committedDate": "2026-12-12T10:03:51Z",
+              "messageHeadline": "feat: sync notifications’ done state with GitHub",
+              "author": {
+                "name": "sideshowbarker",
+                "user": {
+                  "login": "sideshowbarker"
+                }
+              },
+              "statusCheckRollup": {
+                "state": "SUCCESS",
+                "contexts": {
+                  "totalCount": 3,
+                  "checkRunCount": 3,
+                  "checkRunCountsByState": [
+                    {
+                      "count": 0,
+                      "state": "ACTION_REQUIRED"
+                    },
+                    {
+                      "count": 0,
+                      "state": "CANCELLED"
+                    },
+                    {
+                      "count": 0,
+                      "state": "COMPLETED"
+                    },
+                    {
+                      "count": 0,
+                      "state": "FAILURE"
+                    },
+                    {
+                      "count": 0,
+                      "state": "IN_PROGRESS"
+                    },
+                    {
+                      "count": 0,
+                      "state": "NEUTRAL"
+                    },
+                    {
+                      "count": 0,
+                      "state": "PENDING"
+                    },
+                    {
+                      "count": 0,
+                      "state": "QUEUED"
+                    },
+                    {
+                      "count": 0,
+                      "state": "SKIPPED"
+                    },
+                    {
+                      "count": 0,
+                      "state": "STALE"
+                    },
+                    {
+                      "count": 0,
+                      "state": "STARTUP_FAILURE"
+                    },
+                    {
+                      "count": 3,
+                      "state": "SUCCESS"
+                    },
+                    {
+                      "count": 0,
+                      "state": "TIMED_OUT"
+                    },
+                    {
+                      "count": 0,
+                      "state": "WAITING"
+                    }
+                  ],
+                  "statusContextCount": 0,
+                  "statusContextCountsByState": [
+                    {
+                      "count": 0,
+                      "state": "EXPECTED"
+                    },
+                    {
+                      "count": 0,
+                      "state": "ERROR"
+                    },
+                    {
+                      "count": 0,
+                      "state": "FAILURE"
+                    },
+                    {
+                      "count": 0,
+                      "state": "PENDING"
+                    },
+                    {
+                      "count": 0,
+                      "state": "SUCCESS"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      },
+      "comments": {
+        "totalCount": 0,
+        "nodes": []
+      },
+      "reviewThreads": {
+        "nodes": []
+      },
+      "reviewRequests": {
+        "totalCount": 0,
+        "nodes": []
+      },
+      "reviews": {
+        "totalCount": 0,
+        "nodes": []
+      },
+      "suggestedReviewers": [
+        {
+          "isAuthor": true,
+          "isCommenter": false,
+          "reviewer": {
+            "login": "dlvhdr"
+          }
+        }
+      ],
+      "files": {
+        "totalCount": 11,
+        "nodes": [
+          {
+            "additions": 1,
+            "deletions": 1,
+            "path": "internal/data/bookmarks.go",
+            "changeType": "MODIFIED"
+          },
+          {
+            "additions": 21,
+            "deletions": 0,
+            "path": "internal/data/bookmarks_testing.go",
+            "changeType": "ADDED"
+          },
+          {
+            "additions": 0,
+            "deletions": 202,
+            "path": "internal/data/donestore.go",
+            "changeType": "DELETED"
+          },
+          {
+            "additions": 0,
+            "deletions": 361,
+            "path": "internal/data/donestore_test.go",
+            "changeType": "DELETED"
+          },
+          {
+            "additions": 0,
+            "deletions": 23,
+            "path": "internal/data/donestore_testing.go",
+            "changeType": "DELETED"
+          },
+          {
+            "additions": 30,
+            "deletions": 14,
+            "path": "internal/data/notificationapi.go",
+            "changeType": "MODIFIED"
+          },
+          {
+            "additions": 39,
+            "deletions": 0,
+            "path": "internal/data/notificationapi_test.go",
+            "changeType": "MODIFIED"
+          },
+          {
+            "additions": 16,
+            "deletions": 29,
+            "path": "internal/tui/components/notificationssection/commands.go",
+            "changeType": "MODIFIED"
+          },
+          {
+            "additions": 128,
+            "deletions": 66,
+            "path": "internal/tui/components/notificationssection/commands_test.go",
+            "changeType": "MODIFIED"
+          },
+          {
+            "additions": 12,
+            "deletions": 3,
+            "path": "internal/tui/components/notificationssection/filters_test.go",
+            "changeType": "MODIFIED"
+          },
+          {
+            "additions": 21,
+            "deletions": 33,
+            "path": "internal/tui/components/notificationssection/notificationssection.go",
+            "changeType": "MODIFIED"
+          }
+        ]
+      }
+    }
+  }
+}
