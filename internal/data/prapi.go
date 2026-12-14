@@ -107,7 +107,9 @@ type LinkedIssues struct {
 }
 
 type LastCommitStatus struct {
-	Nodes []struct {
+	// TotalCount is the number of commits in the PR.
+	TotalCount int
+	Nodes      []struct {
 		Commit struct {
 			StatusCheckRollup struct {
 				State graphql.String

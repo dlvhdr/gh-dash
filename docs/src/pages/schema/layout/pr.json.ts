@@ -28,6 +28,10 @@ export function GET() {
           width: 15,
           hidden: true,
         },
+        commits: {
+          width: 5,
+          hidden: true,
+        },
         lines: {
           width: 16,
         },
@@ -209,6 +213,21 @@ export function GET() {
           ],
           default: {
             width: 3,
+          },
+        },
+        commits: {
+          title: "PR Commits Column",
+          description:
+            "Defines options for the commits column in a PR section.",
+          type: "object",
+          oneOf: [
+            {
+              $ref: "./options.json",
+            },
+          ],
+          default: {
+            width: 5,
+            hidden: true,
           },
         },
         lines: {

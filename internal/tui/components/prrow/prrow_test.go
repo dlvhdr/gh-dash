@@ -348,6 +348,45 @@ func TestRenderLinkedIssues(t *testing.T) {
 	}
 }
 
+func TestRenderCommits(t *testing.T) {
+	tests := []struct {
+		name     string
+		data     *Data
+		expected string
+	}{
+		{name: "nil Data renders the placeholder", data: nil, expected: constants.EmptyCell},
+		{name: "nil Primary renders the placeholder", data: &Data{}, expected: constants.EmptyCell},
+		{
+			name:     "an unknown count renders the placeholder",
+			data:     &Data{Primary: &data.PullRequestData{}},
+			expected: constants.EmptyCell,
+		},
+		{
+			name: "commits render their count",
+			data: &Data{Primary: &data.PullRequestData{
+				Commits: data.LastCommitStatus{TotalCount: 12},
+			}},
+			expected: "12",
+		},
+		{
+			name: "large counts are abbreviated",
+			data: &Data{Primary: &data.PullRequestData{
+				Commits: data.LastCommitStatus{TotalCount: 1234},
+			}},
+			expected: "1.2k",
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			pr := &PullRequest{Ctx: &context.ProgramContext{}, Data: tt.data}
+			if got := ansi.Strip(pr.renderCommits()); got != tt.expected {
+				t.Errorf("renderCommits() = %q, want %q", got, tt.expected)
+			}
+		})
+	}
+}
+
 func TestRenderConflicts(t *testing.T) {
 	tests := []struct {
 		name      string
