@@ -28,6 +28,10 @@ export function GET() {
           width: 15,
           hidden: true,
         },
+        commits: {
+          width: 5,
+          hidden: true,
+        },
         lines: {
           width: 16,
         },
@@ -223,6 +227,7 @@ export function GET() {
           ],
           default: {
             width: 5,
+            hidden: true,
           },
         },
         lines: {

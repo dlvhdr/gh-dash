@@ -401,7 +401,8 @@ func (parser ConfigParser) getDefaultConfig() Config {
 						Width: utils.IntPtr(3),
 					},
 					Commits: ColumnConfig{
-						Width: utils.IntPtr(5),
+						Width:  utils.IntPtr(5),
+						Hidden: utils.BoolPtr(true),
 					},
 				},
 				Issues: IssuesLayoutConfig{

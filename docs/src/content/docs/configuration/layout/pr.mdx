@@ -33,7 +33,7 @@ By default, PR views display the following columns in the order they're listed:
 1. [`reviewStatus`] with a width of 3 columns.
 1. [`ci`] with a width of 3 columns.
 1. [`conflicts`] with a width of 3 columns.
-1. [`commits`] with a width of 5 columns.
+1. [`commits`] with a width of 5 columns, hidden by default.
 1. [`lines`] with a width of 16 columns.
 
 <Aside type="caution" title="Watch out!">
@@ -76,6 +76,9 @@ assignees:
   hidden: true
 base:
   width: 15
+  hidden: true
+commits:
+  width: 5
   hidden: true
 lines:
   width: 16
@@ -272,9 +275,9 @@ The heading for this column is <NerdFontIcon icon="nf-oct-alert"/>.
 
 ## PR Commits Column
 
-| Property  | Type | Default                                            |
-| :-------- | :--- | :------------------------------------------------- |
-| `commits` | yaml | <Code code={`width: 5`} lang="yaml" frame="none"/> |
+| Property  | Type | Default                                                          |
+| :-------- | :--- | :--------------------------------------------------------------- |
+| `commits` | yaml | <Code code={`width: 5\nhidden: true`} lang="yaml" frame="none"/> |
 
 This column displays the number of commits in a PR.
 

@@ -79,6 +79,7 @@ defaults:
         width: 3
       commits:
         width: 5
+        hidden: true
     issues:
       updatedAt:
         width: 5
