@@ -51,7 +51,7 @@ type NotificationFilters struct {
 	RepoFilters       []string
 	ReasonFilters     []string // Notification reasons to filter by (e.g., "author", "mention")
 	ReadState         data.NotificationReadState
-	IsDone            bool // If true, user asked for is:done which is not retrievable
+	IsDone            bool // If true, list the notifications marked done, rather than the inbox
 	ExplicitUnread    bool // If true, user explicitly typed "is:unread" (excludes bookmarked+read)
 	IncludeBookmarked bool // If true, include bookmarked items even if read (default view)
 }
@@ -134,10 +134,6 @@ func parseNotificationFilters(search string, includeRead bool) NotificationFilte
 		}
 	}
 
-	if hasDone {
-		filters.IsDone = true
-	}
-
 	if hasAll || (hasUnread && hasRead) {
 		filters.ReadState = data.NotificationStateAll
 		filters.IncludeBookmarked = false // Explicit filter, don't auto-include bookmarks
@@ -151,6 +147,15 @@ func parseNotificationFilters(search string, includeRead bool) NotificationFilte
 		filters.IncludeBookmarked = false
 	}
 	// Default case: ReadState = Unread, IncludeBookmarked = true
+
+	// Done notifications are listed on their own, read and unread alike unless asked otherwise.
+	if hasDone {
+		filters.IsDone = true
+		filters.IncludeBookmarked = false
+		if !hasRead && !hasUnread {
+			filters.ReadState = data.NotificationStateAll
+		}
+	}
 
 	return filters
 }
@@ -406,11 +411,15 @@ func (m *Model) Update(msg tea.Msg) (section.Section, tea.Cmd) {
 		}
 
 	case ClearAllNotificationsMsg:
-		// Clear all notifications after marking all as done, then refetch
+		// Track each notification marked done as done, as for a single notification, and drop it from the session-read
+		// IDs, which get refetched by thread ID, where is_done can't exclude them.
+		for _, id := range msg.Ids {
+			m.sessionMarkedDone[id] = true
+			delete(m.sessionMarkedRead, id)
+		}
 		m.Notifications = []notificationrow.Data{}
 		m.TotalCount = 0
 		m.PageInfo = nil
-		m.sessionMarkedDone = make(map[string]bool)
 		cmds := make([]tea.Cmd, 0)
 		cmds = append(cmds, m.SetIsLoading(true))
 		m.Table.SetRows(m.BuildRows())
@@ -557,24 +566,6 @@ func (m *Model) FetchNextPageSectionRows() []tea.Cmd {
 	// Parse filters from search value (includes repo filter if smartFilteringAtLaunch is enabled)
 	filters := parseNotificationFilters(m.GetSearchValue(), m.Ctx.Config.IncludeReadNotifications)
 
-	// Handle is:done filter - these notifications cannot be retrieved
-	if filters.IsDone {
-		m.Notifications = []notificationrow.Data{}
-		m.TotalCount = 0
-		m.SetIsLoading(false)
-		m.Table.SetRows(m.BuildRows())
-		m.UpdateTotalItemsCount(0)
-		// Return a message that will be shown to the user
-		return []tea.Cmd{func() tea.Msg {
-			return constants.TaskFinishedMsg{
-				SectionId:   m.Id,
-				SectionType: m.Type,
-				TaskId:      "done_filter",
-				Err:         fmt.Errorf("done notifications cannot be retrieved"),
-			}
-		}}
-	}
-
 	taskId := fmt.Sprintf("fetching_notifications_%d_%s", m.Id, time.Now().String())
 	m.LastFetch.TaskId = taskId
 	m.LastFetch.At = time.Now()
@@ -620,12 +611,9 @@ func (m *Model) FetchNextPageSectionRows() []tea.Cmd {
 		// Bookmarked and session-marked-read items will be fetched separately by thread ID
 		readState := filters.ReadState
 
-		// Initialize done store for filtering
-		doneStore := data.GetDoneStore()
-
 		// Track accumulated notifications across multiple pages.
 		// We may need to fetch additional pages if many notifications are filtered out
-		// (e.g., marked as done locally). The loop continues until we have enough
+		// (e.g., by reason filters). The loop continues until we have enough
 		// notifications to display or run out of pages from the API.
 		notifications := make([]notificationrow.Data, 0, limit)
 		currentPageInfo := pageInfo
@@ -636,6 +624,7 @@ func (m *Model) FetchNextPageSectionRows() []tea.Cmd {
 				limit,
 				filters.RepoFilters,
 				readState,
+				filters.IsDone,
 				currentPageInfo,
 			)
 			if err != nil {
@@ -669,7 +658,7 @@ func (m *Model) FetchNextPageSectionRows() []tea.Cmd {
 						}
 					}
 				}
-				if hasSessionMarkedRead {
+				if hasSessionMarkedRead && !filters.IsDone {
 					for id := range sessionMarkedRead {
 						if !fetchedIds[id] {
 							missingIds = append(missingIds, id)
@@ -729,9 +718,8 @@ func (m *Model) FetchNextPageSectionRows() []tea.Cmd {
 
 			// Filter notifications based on bookmark settings and session state
 			for _, n := range res.Notifications {
-				// Skip notifications marked as done (GitHub API still returns them with all=true)
-				// Check both persistent store and session state
-				if doneStore.IsDone(n.Id, n.UpdatedAt) || sessionMarkedDone[n.Id] {
+				// The API can lag behind a notification just marked done, so keep it out of the inbox until a manual refresh.
+				if !filters.IsDone && sessionMarkedDone[n.Id] {
 					continue
 				}
 

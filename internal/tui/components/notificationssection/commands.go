@@ -7,7 +7,6 @@ import (
 	"os"
 	"os/exec"
 	"strings"
-	"time"
 
 	tea "charm.land/bubbletea/v2"
 	"github.com/cli/go-gh/v2/pkg/browser"
@@ -29,7 +28,6 @@ func (m *Model) markAsDone() tea.Cmd {
 	}
 
 	notificationId := notification.GetId()
-	updatedAt := notification.Notification.UpdatedAt
 	taskId := fmt.Sprintf("notification_done_%s", notificationId)
 	task := context.Task{
 		Id:           taskId,
@@ -42,8 +40,8 @@ func (m *Model) markAsDone() tea.Cmd {
 	return tea.Batch(startCmd, func() tea.Msg {
 		err := markNotificationDoneFunc(notificationId)
 		if err == nil {
-			// Persist to done store so it stays hidden across sessions
-			data.GetDoneStore().MarkDone(notificationId, updatedAt)
+			// A bookmarked notification is fetched by its thread ID, which would bring it back once it's done.
+			data.GetBookmarkStore().Remove(notificationId)
 		}
 		return constants.TaskFinishedMsg{
 			SectionId:   m.Id,
@@ -76,45 +74,32 @@ func (m *Model) markAllAsDone() tea.Cmd {
 		Error:        nil,
 	}
 
-	type doneEntry struct {
-		id        string
-		updatedAt time.Time
-	}
-	entries := make([]doneEntry, 0, count)
+	ids := make([]string, 0, count)
 	for _, n := range m.Notifications {
-		entries = append(entries, doneEntry{n.GetId(), n.Notification.UpdatedAt})
+		ids = append(ids, n.GetId())
 	}
 
 	startCmd := m.Ctx.StartTask(task)
 	return tea.Batch(startCmd, func() tea.Msg {
-		// Mark each notification as done (delete it)
-		doneStore := data.GetDoneStore()
+		bookmarkStore := data.GetBookmarkStore()
 		var lastErr error
-		for _, e := range entries {
-			if err := data.MarkNotificationDone(e.id); err != nil {
+		doneIds := make([]string, 0, len(ids))
+		for _, id := range ids {
+			if err := markNotificationDoneFunc(id); err != nil {
 				lastErr = err
 			} else {
-				// Persist to done store so it stays hidden across sessions
-				doneStore.MarkDone(e.id, e.updatedAt)
+				bookmarkStore.Remove(id)
+				doneIds = append(doneIds, id)
 			}
 		}
 
-		if lastErr != nil {
-			return constants.TaskFinishedMsg{
-				SectionId:   m.Id,
-				SectionType: SectionType,
-				TaskId:      taskId,
-				Err:         lastErr,
-			}
-		}
-
-		// Clear all notifications after marking as done
+		// Even when some fail, the section has to know which ones are done now.
 		return constants.TaskFinishedMsg{
 			SectionId:   m.Id,
 			SectionType: SectionType,
 			TaskId:      taskId,
-			Err:         nil,
-			Msg:         ClearAllNotificationsMsg{},
+			Err:         lastErr,
+			Msg:         ClearAllNotificationsMsg{Ids: doneIds},
 		}
 	})
 }
@@ -156,7 +141,9 @@ type (
 	RefetchNotificationsMsg struct{}
 	// ClearAllNotificationsMsg signals that all notifications should be removed from the local list
 	// This is sent after successfully marking all notifications as done
-	ClearAllNotificationsMsg struct{}
+	ClearAllNotificationsMsg struct {
+		Ids []string // The notifications that were marked done
+	}
 	// MarkAllAsReadMsg signals that all notifications should be updated to read state in the UI
 	// This is sent after successfully calling the mark-all-read API
 	MarkAllAsReadMsg struct{}

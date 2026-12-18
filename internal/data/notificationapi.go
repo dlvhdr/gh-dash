@@ -118,10 +118,26 @@ const (
 	NotificationStateAll    NotificationReadState = "all"    // Both read and unread
 )
 
+// notificationsQuery builds the query string for listing notifications. GitHub excludes done notifications only when
+// asked to, with is_done=false; and it returns done notifications, with is_done=true, only along with all=true.
+func notificationsQuery(limit int, page int, readState NotificationReadState, done bool) string {
+	query := fmt.Sprintf("per_page=%d&page=%d", limit, page)
+	if done {
+		return query + "&all=true&is_done=true"
+	}
+	if readState == NotificationStateRead || readState == NotificationStateAll {
+		query += "&all=true"
+	}
+	return query + "&is_done=false"
+}
+
+// FetchNotifications fetches a page of notifications in the given read state: the inbox's, or with done set, the
+// ones marked done.
 func FetchNotifications(
 	limit int,
 	repoFilters []string,
 	readState NotificationReadState,
+	done bool,
 	pageInfo *PageInfo,
 ) (NotificationsResponse, error) {
 	client, err := getRESTClient()
@@ -131,14 +147,6 @@ func FetchNotifications(
 
 	var allNotifications []NotificationData
 
-	// Build query params
-	// all=true returns both read and unread notifications
-	includeAll := readState == NotificationStateRead || readState == NotificationStateAll
-	allParam := ""
-	if includeAll {
-		allParam = "&all=true"
-	}
-
 	// Determine page number from PageInfo (EndCursor stores the current page as string)
 	page := 1
 	if pageInfo != nil && pageInfo.EndCursor != "" {
@@ -147,8 +155,18 @@ func FetchNotifications(
 
 	if len(repoFilters) == 0 {
 		// No repo filter, fetch all notifications
-		path := fmt.Sprintf("notifications?per_page=%d&page=%d%s", limit, page, allParam)
-		log.Debug("Fetching notifications", "limit", limit, "page", page, "readState", readState)
+		path := "notifications?" + notificationsQuery(limit, page, readState, done)
+		log.Debug(
+			"Fetching notifications",
+			"limit",
+			limit,
+			"page",
+			page,
+			"readState",
+			readState,
+			"done",
+			done,
+		)
 		err = client.Get(path, &allNotifications)
 		if err != nil {
 			return NotificationsResponse{}, err
@@ -158,11 +176,9 @@ func FetchNotifications(
 		for _, repo := range repoFilters {
 			var repoNotifications []NotificationData
 			path := fmt.Sprintf(
-				"repos/%s/notifications?per_page=%d&page=%d%s",
+				"repos/%s/notifications?%s",
 				repo,
-				limit,
-				page,
-				allParam,
+				notificationsQuery(limit, page, readState, done),
 			)
 			log.Debug(
 				"Fetching notifications for repo",
