@@ -9,7 +9,6 @@ import (
 
 	"github.com/dlvhdr/gh-dash/v4/internal/data"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/context"
-	"github.com/dlvhdr/gh-dash/v4/internal/utils"
 )
 
 type UpdateIssueMsg struct {
@@ -42,7 +41,7 @@ func CloseIssue(
 		Msg: func(c *exec.Cmd, err error) tea.Msg {
 			return UpdateIssueMsg{
 				IssueNumber: issueNumber,
-				IsClosed:    utils.BoolPtr(true),
+				IsClosed:    new(true),
 			}
 		},
 	})
@@ -69,7 +68,7 @@ func ReopenIssue(
 		Msg: func(c *exec.Cmd, err error) tea.Msg {
 			return UpdateIssueMsg{
 				IssueNumber: issueNumber,
-				IsClosed:    utils.BoolPtr(false),
+				IsClosed:    new(false),
 			}
 		},
 	})

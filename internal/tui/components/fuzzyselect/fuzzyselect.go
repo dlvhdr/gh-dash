@@ -13,10 +13,10 @@ import (
 	"charm.land/lipgloss/v2"
 	"charm.land/log/v2"
 
+	"github.com/dlvhdr/gh-dash/v4/internal/tui/ansi"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/constants"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/context"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/keys"
-	"github.com/dlvhdr/gh-dash/v4/internal/utils"
 	"github.com/sahilm/fuzzy"
 )
 
@@ -287,7 +287,7 @@ func (m *Model) View() string {
 		row := ""
 		if i < numVisible && i == m.selected {
 			char := selectedPrefix
-			row = utils.RemoveLastReset(
+			row = ansi.RemoveLastReset(
 				char + m.styles.SelectedStyle.Render(rowText),
 			)
 		} else {

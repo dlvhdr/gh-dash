@@ -7,6 +7,7 @@ import (
 	log "charm.land/log/v2"
 
 	"github.com/dlvhdr/gh-dash/v4/internal/config"
+	"github.com/dlvhdr/gh-dash/v4/internal/format"
 )
 
 type PRKeyMap struct {
@@ -142,7 +143,7 @@ func rebindPRKeys(keys []config.Keybinding) error {
 			if prKey.Command != "" {
 				name := prKey.Name
 				if prKey.Name == "" {
-					name = config.TruncateCommand(prKey.Command)
+					name = format.TruncateCommand(prKey.Command)
 				}
 
 				customBinding := key.NewBinding(

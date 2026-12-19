@@ -8,6 +8,7 @@ import (
 	log "charm.land/log/v2"
 
 	"github.com/dlvhdr/gh-dash/v4/internal/config"
+	"github.com/dlvhdr/gh-dash/v4/internal/format"
 )
 
 // NotificationSubjectType indicates what type of content is being viewed in the notifications view
@@ -293,7 +294,7 @@ func rebindUniversal(universal []config.Keybinding) error {
 			if kb.Command != "" {
 				name := kb.Name
 				if kb.Name == "" {
-					name = config.TruncateCommand(kb.Command)
+					name = format.TruncateCommand(kb.Command)
 				}
 
 				customBinding := key.NewBinding(

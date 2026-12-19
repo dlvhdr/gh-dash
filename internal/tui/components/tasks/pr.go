@@ -12,7 +12,6 @@ import (
 	"github.com/dlvhdr/gh-dash/v4/internal/data"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/constants"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/context"
-	"github.com/dlvhdr/gh-dash/v4/internal/utils"
 )
 
 type SectionIdentifier struct {
@@ -112,7 +111,7 @@ func ReopenPR(ctx *context.ProgramContext, section SectionIdentifier, pr data.Ro
 		Msg: func(c *exec.Cmd, err error) tea.Msg {
 			return UpdatePRMsg{
 				PrNumber: prNumber,
-				IsClosed: utils.BoolPtr(false),
+				IsClosed: new(false),
 			}
 		},
 	})
@@ -135,7 +134,7 @@ func ClosePR(ctx *context.ProgramContext, section SectionIdentifier, pr data.Row
 		Msg: func(c *exec.Cmd, err error) tea.Msg {
 			return UpdatePRMsg{
 				PrNumber: prNumber,
-				IsClosed: utils.BoolPtr(true),
+				IsClosed: new(true),
 			}
 		},
 	})
@@ -158,7 +157,7 @@ func PRReady(ctx *context.ProgramContext, section SectionIdentifier, pr data.Row
 		Msg: func(c *exec.Cmd, err error) tea.Msg {
 			return UpdatePRMsg{
 				PrNumber:       prNumber,
-				ReadyForReview: utils.BoolPtr(true),
+				ReadyForReview: new(true),
 			}
 		},
 	})

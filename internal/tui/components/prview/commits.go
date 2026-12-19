@@ -6,8 +6,8 @@ import (
 
 	"charm.land/lipgloss/v2"
 	"github.com/charmbracelet/x/ansi"
+	"github.com/dlvhdr/gh-dash/v4/internal/format"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/constants"
-	"github.com/dlvhdr/gh-dash/v4/internal/utils"
 	checks "github.com/dlvhdr/x/gh-checks"
 )
 
@@ -67,7 +67,7 @@ func (m *Model) renderCommits() string {
 			fainter.Render("│ "),
 			faint.Render(fmt.Sprintf("@%s", name)),
 			faint.Render(" committed "),
-			faint.Render(utils.TimeElapsed(commit.CommittedDate)),
+			faint.Render(format.TimeElapsed(commit.CommittedDate)),
 			faint.Render(" ago"),
 			statsStr,
 		)

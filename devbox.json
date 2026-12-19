@@ -8,7 +8,7 @@
     "git": "latest",
     "gh": "latest",
     "go": "1.27.0",
-    "golangci-lint": "2.13.1",
+    "golangci-lint": "2.16.0",
     "gofumpt": "0.8.0",
     "go-task": "3.44.1",
     "nerdfix": "0.4.2",

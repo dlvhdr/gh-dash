@@ -9,13 +9,14 @@ import (
 	"github.com/charmbracelet/x/ansi"
 	checks "github.com/dlvhdr/x/gh-checks"
 
+	"github.com/dlvhdr/gh-dash/v4/internal/format"
 	"github.com/dlvhdr/gh-dash/v4/internal/git"
+	ansi1 "github.com/dlvhdr/gh-dash/v4/internal/tui/ansi"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/common"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/components"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/components/table"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/constants"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/context"
-	"github.com/dlvhdr/gh-dash/v4/internal/utils"
 )
 
 type PullRequest struct {
@@ -27,7 +28,7 @@ type PullRequest struct {
 }
 
 func (pr *PullRequest) getTextStyle() lipgloss.Style {
-	return components.GetIssueTextStyle(pr.Ctx)
+	return pr.Ctx.Theme.GetIssueTextStyle()
 }
 
 // renderLinkedIssues renders the number of issues the PR fixes -- or the empty-cell placeholder, if it fixes none.
@@ -73,7 +74,7 @@ func (pr *PullRequest) renderCommits() string {
 		return components.RenderEmptyCell(pr.Ctx)
 	}
 	return pr.Ctx.Styles.Common.FaintTextStyle.Render(
-		components.FormatNumber(pr.Data.Primary.Commits.TotalCount),
+		format.FormatNumber(pr.Data.Primary.Commits.TotalCount),
 	)
 }
 
@@ -97,7 +98,7 @@ func (pr *PullRequest) renderNumComments() string {
 
 	// The table paints a selected row's background around each cell's content, so a reset between the unresolved
 	// count and the total would clear that background behind the total.
-	unresolvedCount := utils.RemoveLastReset(
+	unresolvedCount := ansi1.RemoveLastReset(
 		lipgloss.NewStyle().
 			Foreground(pr.Ctx.Theme.WarningText).
 			Render(fmt.Sprintf("%d", unresolved)),
@@ -212,10 +213,10 @@ func (pr *PullRequest) RenderLines(isSelected bool) string {
 
 	additionsText := baseStyle.
 		Foreground(additionsFg).
-		Render(fmt.Sprintf("+%s", components.FormatNumber(pr.Data.Primary.Additions)))
+		Render(fmt.Sprintf("+%s", format.FormatNumber(pr.Data.Primary.Additions)))
 	deletionsText := baseStyle.
 		Foreground(deletionsFg).
-		Render(fmt.Sprintf("-%s", components.FormatNumber(deletions)))
+		Render(fmt.Sprintf("-%s", format.FormatNumber(deletions)))
 
 	return pr.getTextStyle().Render(
 		keepSameSpacesOnAddDeletions(
@@ -279,7 +280,7 @@ func (pr *PullRequest) renderExtendedTitle(isSelected bool) string {
 		Render(top)
 
 	// Need to remove the last reset to prevent the selected row background from stopping.
-	title = utils.RemoveLastReset(ansi.Truncate(baseStyle.Foreground(pr.Ctx.Theme.PrimaryText).
+	title = ansi1.RemoveLastReset(ansi.Truncate(baseStyle.Foreground(pr.Ctx.Theme.PrimaryText).
 		Bold(true).
 		Height(1).
 		MaxHeight(1).
@@ -381,7 +382,7 @@ func (pr *PullRequest) renderUpdateAt() string {
 	}
 
 	if timeFormat == "" || timeFormat == "relative" {
-		updatedAtOutput = utils.TimeElapsed(*t)
+		updatedAtOutput = format.TimeElapsed(*t)
 	} else {
 		updatedAtOutput = t.Format(timeFormat)
 	}
@@ -403,7 +404,7 @@ func (pr *PullRequest) renderCreatedAt() string {
 	}
 
 	if timeFormat == "" || timeFormat == "relative" {
-		createdAtOutput = utils.TimeElapsed(*t)
+		createdAtOutput = format.TimeElapsed(*t)
 	} else {
 		createdAtOutput = t.Format(timeFormat)
 	}

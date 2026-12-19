@@ -6,7 +6,7 @@ import (
 	"charm.land/lipgloss/v2"
 
 	"github.com/dlvhdr/gh-dash/v4/internal/data"
-	"github.com/dlvhdr/gh-dash/v4/internal/utils"
+	"github.com/dlvhdr/gh-dash/v4/internal/format"
 )
 
 func (m *Model) renderChangesOverview() string {
@@ -26,7 +26,7 @@ func (m *Model) renderChangesOverview() string {
 		BorderForeground(m.ctx.Theme.FaintBorder).
 		Width(m.getIndentedContentWidth())
 
-	time := lipgloss.NewStyle().Render(utils.TimeElapsed(m.pr.Data.Primary.UpdatedAt))
+	time := lipgloss.NewStyle().Render(format.TimeElapsed(m.pr.Data.Primary.UpdatedAt))
 	return box.Render(
 		lipgloss.JoinVertical(lipgloss.Left,
 			changes.Render(

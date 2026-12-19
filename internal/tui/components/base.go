@@ -2,7 +2,6 @@ package components
 
 import (
 	"fmt"
-	"strconv"
 	"strings"
 
 	"charm.land/lipgloss/v2"
@@ -12,27 +11,9 @@ import (
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/context"
 )
 
-func FormatNumber(num int) string {
-	if num >= 1000000 {
-		million := float64(num) / 1000000.0
-		return strconv.FormatFloat(million, 'f', 1, 64) + "M"
-	} else if num >= 1000 {
-		kilo := float64(num) / 1000.0
-		return strconv.FormatFloat(kilo, 'f', 1, 64) + "k"
-	}
-
-	return strconv.Itoa(num)
-}
-
 // RenderEmptyCell renders the placeholder for a table cell that has no value.
 func RenderEmptyCell(ctx *context.ProgramContext) string {
 	return ctx.Styles.Common.FaintTextStyle.Render(constants.EmptyCell)
-}
-
-func GetIssueTextStyle(
-	ctx *context.ProgramContext,
-) lipgloss.Style {
-	return lipgloss.NewStyle().Foreground(ctx.Theme.PrimaryText)
 }
 
 func RenderIssueTitle(
@@ -57,7 +38,7 @@ func RenderIssueTitle(
 		prNumber = strings.ReplaceAll(prNumber, "\x1b[m", "")
 	}
 
-	rTitle := GetIssueTextStyle(ctx).Bold(true).Render(title)
+	rTitle := ctx.Theme.GetIssueTextStyle().Bold(true).Render(title)
 
 	res := fmt.Sprintf("%s%s", prNumber, rTitle)
 	return res

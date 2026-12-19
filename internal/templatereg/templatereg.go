@@ -1,4 +1,4 @@
-package utils
+package templatereg
 
 import (
 	"regexp"
@@ -13,7 +13,7 @@ type TemplateRegistry struct {
 	handler sprout.Handler
 }
 
-func NewRegistry() *TemplateRegistry {
+func New() *TemplateRegistry {
 	return &TemplateRegistry{}
 }
 

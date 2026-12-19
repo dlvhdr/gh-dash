@@ -9,9 +9,9 @@ import (
 	"charm.land/lipgloss/v2"
 
 	"github.com/dlvhdr/gh-dash/v4/internal/data"
+	"github.com/dlvhdr/gh-dash/v4/internal/format"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/constants"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/markdown"
-	"github.com/dlvhdr/gh-dash/v4/internal/utils"
 )
 
 type RenderedActivity struct {
@@ -123,7 +123,7 @@ func (m *Model) renderComment(
 			" ",
 			lipgloss.NewStyle().
 				Foreground(m.ctx.Theme.FaintText).
-				Render(utils.TimeElapsed(comment.UpdatedAt)),
+				Render(format.TimeElapsed(comment.UpdatedAt)),
 		))
 
 	var header string
@@ -170,7 +170,7 @@ func (m *Model) renderReviewHeader(review data.Review) string {
 		m.ctx.Styles.Common.MainTextStyle.Render(review.Author.Login),
 		" ",
 		lipgloss.NewStyle().Foreground(m.ctx.Theme.FaintText).Render(
-			"reviewed "+utils.TimeElapsed(review.UpdatedAt)),
+			"reviewed "+format.TimeElapsed(review.UpdatedAt)),
 	)
 }
 

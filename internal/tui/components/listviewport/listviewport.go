@@ -8,7 +8,6 @@ import (
 
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/constants"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/context"
-	"github.com/dlvhdr/gh-dash/v4/internal/utils"
 )
 
 type Model struct {
@@ -47,7 +46,7 @@ func NewModel(
 		LastUpdated:   lastUpdated,
 		CreatedAt:     createdAt,
 	}
-	model.bottomBoundId = utils.Min(
+	model.bottomBoundId = min(
 		model.NumCurrentItems-1,
 		model.getNumPrsPerPage()-1,
 	)
@@ -56,7 +55,7 @@ func NewModel(
 
 func (m *Model) SetNumItems(numItems int) {
 	m.NumCurrentItems = numItems
-	m.bottomBoundId = utils.Min(m.NumCurrentItems-1, m.getNumPrsPerPage()-1)
+	m.bottomBoundId = min(m.NumCurrentItems-1, m.getNumPrsPerPage()-1)
 }
 
 func (m *Model) SetTotalItems(total int) {
@@ -95,8 +94,8 @@ func (m *Model) NextItem() int {
 		m.viewport.ScrollDown(m.ListItemHeight)
 	}
 
-	newId := utils.Min(m.currId+1, m.NumCurrentItems-1)
-	newId = utils.Max(newId, 0)
+	newId := min(m.currId+1, m.NumCurrentItems-1)
+	newId = max(newId, 0)
 	m.currId = newId
 	return m.currId
 }
@@ -108,7 +107,7 @@ func (m *Model) PrevItem() int {
 		m.viewport.ScrollUp(m.ListItemHeight)
 	}
 
-	m.currId = utils.Max(m.currId-1, 0)
+	m.currId = max(m.currId-1, 0)
 	return m.currId
 }
 

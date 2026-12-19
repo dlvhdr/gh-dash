@@ -17,13 +17,13 @@ import (
 
 	"github.com/dlvhdr/gh-dash/v4/internal/config"
 	"github.com/dlvhdr/gh-dash/v4/internal/data"
+	"github.com/dlvhdr/gh-dash/v4/internal/templatereg"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/common"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/components/prompt"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/components/search"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/components/table"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/constants"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/context"
-	"github.com/dlvhdr/gh-dash/v4/internal/utils"
 )
 
 type BaseModel struct {
@@ -130,7 +130,7 @@ func NewModel(
 		m.Columns,
 		nil,
 		m.SingularForm,
-		utils.StringPtr(m.Ctx.Styles.Section.EmptyStateStyle.Render(
+		new(m.Ctx.Styles.Section.EmptyStateStyle.Render(
 			fmt.Sprintf(
 				"No %s were found that match the given filters",
 				m.PluralForm,
@@ -273,7 +273,7 @@ func (m *BaseModel) enrichSearchWithTemplateVars() string {
 	}
 	sl := slog.New(log.Default())
 	handler := sprout.New(
-		sprout.WithRegistries(timeregistry.NewRegistry(), utils.NewRegistry()),
+		sprout.WithRegistries(timeregistry.NewRegistry(), templatereg.New()),
 		sprout.WithLogger(sl),
 	)
 	funcs := handler.Build()

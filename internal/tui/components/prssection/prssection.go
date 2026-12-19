@@ -11,6 +11,7 @@ import (
 
 	"github.com/dlvhdr/gh-dash/v4/internal/config"
 	"github.com/dlvhdr/gh-dash/v4/internal/data"
+	"github.com/dlvhdr/gh-dash/v4/internal/format"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/components/prrow"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/components/section"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/components/table"
@@ -18,7 +19,6 @@ import (
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/constants"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/context"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/keys"
-	"github.com/dlvhdr/gh-dash/v4/internal/utils"
 )
 
 const (
@@ -39,9 +39,10 @@ func NewModel(
 	lastUpdated time.Time,
 	createdAt time.Time,
 ) Model {
-	m := Model{}
-	m.cfg = cfg
-	m.Prs = []prrow.Data{}
+	m := Model{
+		cfg: cfg,
+		Prs: []prrow.Data{},
+	}
 	m.BaseModel = section.NewModel(
 		ctx,
 		section.NewSectionOptions{
@@ -289,7 +290,7 @@ func GetSectionColumns(
 			},
 			{
 				Title:  "Title",
-				Grow:   utils.BoolPtr(true),
+				Grow:   new(true),
 				Hidden: titleLayout.Hidden,
 			},
 			{
@@ -314,7 +315,7 @@ func GetSectionColumns(
 			},
 			{
 				Title:  constants.CommentsIcon,
-				Width:  utils.IntPtr(6),
+				Width:  new(6),
 				Hidden: numCommentsLayout.Hidden,
 			},
 			{
@@ -369,7 +370,7 @@ func GetSectionColumns(
 		},
 		{
 			Title:  "Title",
-			Grow:   utils.BoolPtr(true),
+			Grow:   new(true),
 			Hidden: titleLayout.Hidden,
 		},
 		{
@@ -399,7 +400,7 @@ func GetSectionColumns(
 		},
 		{
 			Title:  constants.CommentsIcon,
-			Width:  utils.IntPtr(6),
+			Width:  new(6),
 			Hidden: numCommentsLayout.Hidden,
 		},
 		{
@@ -632,7 +633,7 @@ func (m Model) GetTotalCount() int {
 
 func (m Model) GetPagerContent() string {
 	pagerContent := ""
-	timeElapsed := utils.TimeElapsed(m.LastUpdated())
+	timeElapsed := format.TimeElapsed(m.LastUpdated())
 	if timeElapsed == "now" {
 		timeElapsed = "just now"
 	} else {

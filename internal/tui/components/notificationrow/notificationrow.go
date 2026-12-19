@@ -8,11 +8,11 @@ import (
 	"charm.land/lipgloss/v2/compat"
 
 	"github.com/dlvhdr/gh-dash/v4/internal/data"
-	"github.com/dlvhdr/gh-dash/v4/internal/tui/components"
+	"github.com/dlvhdr/gh-dash/v4/internal/format"
+	"github.com/dlvhdr/gh-dash/v4/internal/tui/ansi"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/components/table"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/constants"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/context"
-	"github.com/dlvhdr/gh-dash/v4/internal/utils"
 )
 
 type Notification struct {
@@ -30,7 +30,7 @@ func (n *Notification) ToTableRow() table.Row {
 }
 
 func (n *Notification) getTextStyle() lipgloss.Style {
-	return components.GetIssueTextStyle(n.Ctx)
+	return n.Ctx.Theme.GetIssueTextStyle()
 }
 
 // getReadAwareStyle returns the text style for notifications.
@@ -116,7 +116,7 @@ func (n *Notification) renderType() string {
 	}
 
 	// Use raw ANSI codes without reset to preserve parent background colors
-	iconPrefix := utils.GetStylePrefix(style)
+	iconPrefix := ansi.GetStylePrefix(style)
 
 	// Always render 3 lines to match the Title column (repo, title, activity)
 	// This ensures proper background color when row is selected
@@ -124,7 +124,7 @@ func (n *Notification) renderType() string {
 	// Line 2: blue dot (unread) or empty
 	// Line 3: empty
 	if isUnread {
-		dotPrefix := utils.GetStylePrefix(lipgloss.NewStyle().Foreground(lipgloss.Color("33")))
+		dotPrefix := ansi.GetStylePrefix(lipgloss.NewStyle().Foreground(lipgloss.Color("33")))
 		return iconPrefix + icon + "\n" + dotPrefix + constants.DotIcon + "\n"
 	}
 	return iconPrefix + icon + "\n\n"
@@ -140,7 +140,7 @@ func (n *Notification) renderTitleBlock() string {
 	// Line 1: repo #number (secondary color, no ANSI reset to preserve background)
 	// Read/unread status is indicated by the blue dot, not text color
 	repoStyle := lipgloss.NewStyle().Foreground(n.Ctx.Theme.SecondaryText)
-	repoPrefix := utils.GetStylePrefix(repoStyle)
+	repoPrefix := ansi.GetStylePrefix(repoStyle)
 	repo := n.Data.GetRepoNameWithOwner()
 	number := n.Data.GetNumber()
 	line1 := repo
@@ -149,7 +149,7 @@ func (n *Notification) renderTitleBlock() string {
 	}
 	// Add bookmark icon if bookmarked (using raw ANSI for warning color)
 	if data.GetBookmarkStore().IsBookmarked(n.Data.GetId()) {
-		bookmarkPrefix := utils.GetStylePrefix(
+		bookmarkPrefix := ansi.GetStylePrefix(
 			lipgloss.NewStyle().Foreground(n.Ctx.Theme.WarningText),
 		)
 		line1 = line1 + " " + bookmarkPrefix + ""
@@ -161,7 +161,7 @@ func (n *Notification) renderTitleBlock() string {
 	if n.Data.IsUnread() {
 		titleStyle = titleStyle.Bold(true)
 	}
-	titlePrefix := utils.GetStylePrefix(titleStyle)
+	titlePrefix := ansi.GetStylePrefix(titleStyle)
 	title := n.Data.GetTitle()
 	line2Rendered := titlePrefix + title
 
@@ -171,11 +171,11 @@ func (n *Notification) renderTitleBlock() string {
 		// Fallback to reason-based description
 		line3 = n.getReasonDescription()
 	}
-	activityPrefix := utils.GetStylePrefix(lipgloss.NewStyle().Foreground(n.Ctx.Theme.FaintText))
+	activityPrefix := ansi.GetStylePrefix(lipgloss.NewStyle().Foreground(n.Ctx.Theme.FaintText))
 	var line3Rendered string
 	if strings.HasPrefix(line3, "@") {
 		// Style the @username with ActorText for better contrast
-		actorPrefix := utils.GetStylePrefix(lipgloss.NewStyle().Foreground(n.Ctx.Theme.ActorText))
+		actorPrefix := ansi.GetStylePrefix(lipgloss.NewStyle().Foreground(n.Ctx.Theme.ActorText))
 		if idx := strings.Index(line3, " "); idx > 0 {
 			line3Rendered = actorPrefix + line3[:idx] + activityPrefix + line3[idx:]
 		} else {
@@ -245,12 +245,12 @@ func (n *Notification) renderUpdatedAt() string {
 	updatedAtOutput := ""
 	if timeFormat == "" || timeFormat == "relative" {
 		// Use non-breaking space (U+00A0) to prevent wrap
-		updatedAtOutput = utils.TimeElapsed(n.Data.GetUpdatedAt()) + "\u00A0ago"
+		updatedAtOutput = format.TimeElapsed(n.Data.GetUpdatedAt()) + "\u00A0ago"
 	} else {
 		updatedAtOutput = n.Data.GetUpdatedAt().Format(timeFormat)
 	}
 
 	// Use raw ANSI codes without reset to preserve parent background colors
-	stylePrefix := utils.GetStylePrefix(n.getReadAwareStyle())
+	stylePrefix := ansi.GetStylePrefix(n.getReadAwareStyle())
 	return stylePrefix + updatedAtOutput + "\n\n"
 }

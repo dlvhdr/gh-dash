@@ -160,9 +160,9 @@ tasks:
       - open https://inspector.getsteep.dev/
 
   fmt:
-    desc: Run gofumpt
+    desc: Format the code
     cmds:
-      - gofumpt -w $(git ls-files '*.go')
+      - golangci-lint fmt ./...
 
   check-nerd-font:
     desc: Find broken nerdfont characters

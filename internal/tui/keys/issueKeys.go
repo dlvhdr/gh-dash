@@ -7,6 +7,7 @@ import (
 	log "charm.land/log/v2"
 
 	"github.com/dlvhdr/gh-dash/v4/internal/config"
+	"github.com/dlvhdr/gh-dash/v4/internal/format"
 )
 
 type IssueKeyMap struct {
@@ -83,7 +84,7 @@ func rebindIssueKeys(keys []config.Keybinding) error {
 			if issueKey.Command != "" {
 				name := issueKey.Name
 				if issueKey.Name == "" {
-					name = config.TruncateCommand(issueKey.Command)
+					name = format.TruncateCommand(issueKey.Command)
 				}
 
 				customBinding := key.NewBinding(
