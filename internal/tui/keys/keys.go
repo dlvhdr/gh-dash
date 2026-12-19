@@ -41,6 +41,8 @@ type KeyMap struct {
 	Redraw                key.Binding
 	PageDown              key.Binding
 	PageUp                key.Binding
+	LineDown              key.Binding
+	LineUp                key.Binding
 	NextSection           key.Binding
 	PrevSection           key.Binding
 	Search                key.Binding
@@ -119,6 +121,8 @@ func (k KeyMap) NavigationKeys() []key.Binding {
 		k.LastLine,
 		k.PageDown,
 		k.PageUp,
+		k.LineDown,
+		k.LineUp,
 	}
 }
 
@@ -185,6 +189,14 @@ var Keys = &KeyMap{
 	PageUp: key.NewBinding(
 		key.WithKeys("ctrl+u"),
 		key.WithHelp("Ctrl+u", "preview page up"),
+	),
+	LineDown: key.NewBinding(
+		key.WithKeys("ctrl+e"),
+		key.WithHelp("Ctrl+e", "preview line down"),
+	),
+	LineUp: key.NewBinding(
+		key.WithKeys("ctrl+y"),
+		key.WithHelp("Ctrl+y", "preview line up"),
 	),
 	NextSection: key.NewBinding(
 		key.WithKeys("right", "l"),

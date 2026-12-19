@@ -143,6 +143,19 @@ func TestSteepPRSidebar(t *testing.T) {
 		Wait("contributor").
 		// PR description
 		Wait("GitHub’s Notifications API now has an actual `is_done`").
+		// expand description
+		Key("e").
+		WaitNot("Press e to read more...").
+		Key("ctrl+d").
+		Wait("Marking a notification Done also removes").
+		// pager scroll position
+		Wait("28%").
+		Key("ctrl+e").
+		Wait("31%").
+		Key("ctrl+y").
+		Wait("28%").
+		Key("ctrl+u").
+		Wait("0%").
 		// quit
 		Key("q")
 }

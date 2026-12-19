@@ -856,6 +856,22 @@ func (m *Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			cmds = append(cmds, currSection.FetchNextPageSectionRows()...)
 		}
 
+	case tea.MouseWheelMsg:
+		if !m.sidebar.IsOpen || msg.X < m.ctx.MainContentWidth {
+			s := m.getCurrSection()
+			if s == nil {
+				return m, nil
+			}
+
+			if msg.X < m.ctx.MainContentWidth {
+				if msg.Mouse().Button == tea.MouseWheelDown {
+					s.NextRow()
+				} else if msg.Mouse().Button == tea.MouseWheelUp {
+					s.PrevRow()
+				}
+			}
+		}
+
 	case tea.MouseClickMsg:
 		if msg.Button != tea.MouseLeft {
 			return m, nil
