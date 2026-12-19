@@ -37,6 +37,15 @@ func NewModel() Model {
 
 func (m Model) Update(msg tea.Msg) (Model, tea.Cmd) {
 	switch msg := msg.(type) {
+	case tea.MouseWheelMsg:
+		if !m.IsOpen || msg.X <= m.ctx.MainContentWidth {
+			return m, nil
+		}
+		if msg.Mouse().Button == tea.MouseWheelDown {
+			m.viewport.ScrollDown(1)
+		} else if msg.Mouse().Button == tea.MouseWheelUp {
+			m.viewport.ScrollUp(1)
+		}
 	case tea.KeyMsg:
 		switch {
 		case key.Matches(msg, keys.Keys.PageDown):
