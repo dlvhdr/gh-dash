@@ -44,6 +44,11 @@ func (m Model) Update(msg tea.Msg) (Model, tea.Cmd) {
 
 		case key.Matches(msg, keys.Keys.PageUp):
 			m.viewport.HalfPageUp()
+		case key.Matches(msg, keys.Keys.LineDown):
+			m.viewport.ScrollDown(1)
+
+		case key.Matches(msg, keys.Keys.LineUp):
+			m.viewport.ScrollUp(1)
 		}
 	}
 
