@@ -240,3 +240,7 @@ func ParseTheme(cfg *config.Config) Theme {
 
 	return *DefaultTheme
 }
+
+func (th Theme) GetIssueTextStyle() lipgloss.Style {
+	return lipgloss.NewStyle().Foreground(th.PrimaryText)
+}

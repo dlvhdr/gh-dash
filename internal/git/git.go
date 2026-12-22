@@ -10,8 +10,6 @@ import (
 	"time"
 
 	gitm "github.com/aymanbagabas/git-module"
-
-	"github.com/dlvhdr/gh-dash/v4/internal/utils"
 )
 
 // Extends git.Repository
@@ -90,7 +88,7 @@ func GetRepo(dir string) (*Repo, error) {
 		commits, err := gitm.Log(dir, b, gitm.LogOptions{MaxCount: 1})
 		if err == nil && len(commits) > 0 {
 			updatedAt = &commits[0].Committer.When
-			lastCommitMsg = utils.StringPtr(commits[0].Summary())
+			lastCommitMsg = new(commits[0].Summary())
 		}
 		commitsAhead, err := repo.RevListCount([]string{fmt.Sprintf("origin/%s..%s", b, b)})
 		if err != nil {

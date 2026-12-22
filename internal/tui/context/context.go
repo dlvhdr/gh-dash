@@ -9,7 +9,6 @@ import (
 	"github.com/cli/go-gh/v2/pkg/repository"
 	"github.com/dlvhdr/gh-dash/v4/internal/config"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/theme"
-	"github.com/dlvhdr/gh-dash/v4/internal/utils"
 )
 
 type State = int
@@ -68,7 +67,7 @@ func (ctx *ProgramContext) GetViewSectionsConfig() []config.SectionConfig {
 		configs = append(configs, config.PrsSectionConfig{
 			Title:   "Local Branches",
 			Filters: "author:@me is:open",
-			Limit:   utils.IntPtr(20),
+			Limit:   new(20),
 			Type:    &t,
 		}.ToSectionConfig())
 	case config.NotificationsView:

@@ -7,12 +7,12 @@ import (
 	"charm.land/lipgloss/v2"
 
 	"github.com/dlvhdr/gh-dash/v4/internal/data"
+	"github.com/dlvhdr/gh-dash/v4/internal/format"
 	"github.com/dlvhdr/gh-dash/v4/internal/git"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/components"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/components/table"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/constants"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/context"
-	"github.com/dlvhdr/gh-dash/v4/internal/utils"
 )
 
 type Branch struct {
@@ -23,7 +23,7 @@ type Branch struct {
 }
 
 func (b *Branch) getTextStyle() lipgloss.Style {
-	return components.GetIssueTextStyle(b.Ctx)
+	return b.Ctx.Theme.GetIssueTextStyle()
 }
 
 func (b *Branch) renderReviewStatus() string {
@@ -118,10 +118,10 @@ func (b *Branch) renderLines(isSelected bool) string {
 
 	additionsText := baseStyle.
 		Foreground(additionsFg).
-		Render(fmt.Sprintf("+%s", components.FormatNumber(b.PR.Additions)))
+		Render(fmt.Sprintf("+%s", format.FormatNumber(b.PR.Additions)))
 	deletionsText := baseStyle.
 		Foreground(deletionsFg).
-		Render(fmt.Sprintf("-%s", components.FormatNumber(deletions)))
+		Render(fmt.Sprintf("-%s", format.FormatNumber(deletions)))
 
 	return b.getTextStyle().Render(
 		keepSameSpacesOnAddDeletions(
@@ -191,7 +191,7 @@ func (b *Branch) renderUpdateAt() string {
 	}
 
 	if timeFormat == "" || timeFormat == "relative" {
-		updatedAtOutput = utils.TimeElapsed(*t)
+		updatedAtOutput = format.TimeElapsed(*t)
 	} else {
 		updatedAtOutput = t.Format(timeFormat)
 	}
@@ -312,4 +312,15 @@ func (b *Branch) renderLastCommitMsg(isSelected bool, width int) string {
 		Width(width).
 		MaxWidth(width).
 		Render(title)
+}
+
+func keepSameSpacesOnAddDeletions(str string) string {
+	strAsList := strings.Split(str, " ")
+	return fmt.Sprintf(
+		"%7s",
+		strAsList[0],
+	) + " " + fmt.Sprintf(
+		"%7s",
+		strAsList[1],
+	)
 }

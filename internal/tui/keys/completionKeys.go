@@ -6,6 +6,7 @@ import (
 	"charm.land/bubbles/v2/key"
 	log "charm.land/log/v2"
 	"github.com/dlvhdr/gh-dash/v4/internal/config"
+	"github.com/dlvhdr/gh-dash/v4/internal/format"
 )
 
 type CmpKeyMap struct {
@@ -48,7 +49,7 @@ func rebindCmpKeys(keys []config.Keybinding) error {
 			if cmpKey.Command != "" {
 				name := cmpKey.Name
 				if name == "" {
-					name = config.TruncateCommand(cmpKey.Command)
+					name = format.TruncateCommand(cmpKey.Command)
 				}
 
 				customBinding := key.NewBinding(

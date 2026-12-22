@@ -7,6 +7,7 @@ import (
 	log "charm.land/log/v2"
 
 	"github.com/dlvhdr/gh-dash/v4/internal/config"
+	"github.com/dlvhdr/gh-dash/v4/internal/format"
 )
 
 type BranchKeyMap struct {
@@ -83,7 +84,7 @@ func rebindBranchKeys(keys []config.Keybinding) error {
 			if branchKey.Command != "" {
 				name := branchKey.Name
 				if branchKey.Name == "" {
-					name = config.TruncateCommand(branchKey.Command)
+					name = format.TruncateCommand(branchKey.Command)
 				}
 
 				customBinding := key.NewBinding(

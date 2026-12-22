@@ -8,8 +8,8 @@ import (
 	"charm.land/lipgloss/v2"
 
 	"github.com/dlvhdr/gh-dash/v4/internal/data"
+	"github.com/dlvhdr/gh-dash/v4/internal/format"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/markdown"
-	"github.com/dlvhdr/gh-dash/v4/internal/utils"
 )
 
 type RenderedActivity struct {
@@ -78,7 +78,7 @@ func (m *Model) renderComment(
 			" ",
 			lipgloss.NewStyle().
 				Foreground(m.ctx.Theme.FaintText).
-				Render(utils.TimeElapsed(comment.UpdatedAt)),
+				Render(format.TimeElapsed(comment.UpdatedAt)),
 		))
 
 	body := lineCleanupRegex.ReplaceAllString(comment.Body, "")

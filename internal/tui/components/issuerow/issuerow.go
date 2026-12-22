@@ -8,11 +8,11 @@ import (
 	"charm.land/lipgloss/v2/compat"
 
 	"github.com/dlvhdr/gh-dash/v4/internal/data"
+	"github.com/dlvhdr/gh-dash/v4/internal/format"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/common"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/components"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/components/table"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/context"
-	"github.com/dlvhdr/gh-dash/v4/internal/utils"
 )
 
 type Issue struct {
@@ -37,7 +37,7 @@ func (issue *Issue) ToTableRow(isSelected bool) table.Row {
 }
 
 func (issue *Issue) getTextStyle() lipgloss.Style {
-	return components.GetIssueTextStyle(issue.Ctx)
+	return issue.Ctx.Theme.GetIssueTextStyle()
 }
 
 func (issue *Issue) renderUpdateAt() string {
@@ -45,7 +45,7 @@ func (issue *Issue) renderUpdateAt() string {
 
 	updatedAtOutput := ""
 	if timeFormat == "" || timeFormat == "relative" {
-		updatedAtOutput = utils.TimeElapsed(issue.Data.UpdatedAt)
+		updatedAtOutput = format.TimeElapsed(issue.Data.UpdatedAt)
 	} else {
 		updatedAtOutput = issue.Data.UpdatedAt.Format(timeFormat)
 	}
@@ -58,7 +58,7 @@ func (issue *Issue) renderCreatedAt() string {
 
 	createdAtOutput := ""
 	if timeFormat == "" || timeFormat == "relative" {
-		createdAtOutput = utils.TimeElapsed(issue.Data.CreatedAt)
+		createdAtOutput = format.TimeElapsed(issue.Data.CreatedAt)
 	} else {
 		createdAtOutput = issue.Data.CreatedAt.Format(timeFormat)
 	}
@@ -142,10 +142,10 @@ func (issue *Issue) renderNumComments() string {
 	if issue.Data.Comments.TotalCount == 0 {
 		return components.RenderEmptyCell(issue.Ctx)
 	}
-	return issue.getTextStyle().Render(components.FormatNumber(issue.Data.Comments.TotalCount))
+	return issue.getTextStyle().Render(format.FormatNumber(issue.Data.Comments.TotalCount))
 }
 
 func (issue *Issue) renderNumReactions() string {
 	return issue.getTextStyle().
-		Render(components.FormatNumber(issue.Data.Reactions.TotalCount))
+		Render(format.FormatNumber(issue.Data.Reactions.TotalCount))
 }

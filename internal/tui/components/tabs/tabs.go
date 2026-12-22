@@ -8,12 +8,12 @@ import (
 	"charm.land/lipgloss/v2"
 
 	"github.com/dlvhdr/gh-dash/v4/internal/data"
+	"github.com/dlvhdr/gh-dash/v4/internal/format"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/common"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/components/carousel"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/components/section"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/context"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/keys"
-	"github.com/dlvhdr/gh-dash/v4/internal/utils"
 )
 
 type SectionTab struct {
@@ -153,7 +153,7 @@ func (m *Model) UpdateTabTitles() {
 			title = fmt.Sprintf("%s %s", title, m.sectionTabs[i].spinner.View())
 		} else if m.ctx.Config.Theme.Ui.SectionsShowCount {
 			title = fmt.Sprintf("%s (%s)", title,
-				utils.ShortNumber(tab.section.GetTotalCount()))
+				format.ShortNumber(tab.section.GetTotalCount()))
 		}
 
 		titles = append(titles, title)

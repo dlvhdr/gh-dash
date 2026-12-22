@@ -17,7 +17,6 @@ import (
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/constants"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/context"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/keys"
-	"github.com/dlvhdr/gh-dash/v4/internal/utils"
 )
 
 const SectionType = "issue"
@@ -227,7 +226,7 @@ func GetSectionColumns(
 		},
 		{
 			Title:  "Title",
-			Grow:   utils.BoolPtr(true),
+			Grow:   new(true),
 			Hidden: titleLayout.Hidden,
 		},
 		{

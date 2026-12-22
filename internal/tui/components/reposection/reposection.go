@@ -22,7 +22,6 @@ import (
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/constants"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/context"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/keys"
-	"github.com/dlvhdr/gh-dash/v4/internal/utils"
 )
 
 const SectionType = "repo"
@@ -264,12 +263,12 @@ func GetSectionColumns(
 		return []table.Column{
 			{
 				Title:  "",
-				Width:  utils.IntPtr(3),
+				Width:  new(3),
 				Hidden: stateLayout.Hidden,
 			},
 			{
 				Title:  "Title",
-				Grow:   utils.BoolPtr(true),
+				Grow:   new(true),
 				Hidden: titleLayout.Hidden,
 			},
 			{
@@ -284,7 +283,7 @@ func GetSectionColumns(
 			},
 			{
 				Title:  "󰯢",
-				Width:  utils.IntPtr(4),
+				Width:  new(4),
 				Hidden: reviewStatusLayout.Hidden,
 			},
 			{
@@ -309,7 +308,7 @@ func GetSectionColumns(
 	return []table.Column{
 		{
 			Title:  "",
-			Width:  utils.IntPtr(3),
+			Width:  new(3),
 			Hidden: stateLayout.Hidden,
 		},
 		{
@@ -319,7 +318,7 @@ func GetSectionColumns(
 		},
 		{
 			Title:  "Title",
-			Grow:   utils.BoolPtr(true),
+			Grow:   new(true),
 			Hidden: titleLayout.Hidden,
 		},
 		{
@@ -339,7 +338,7 @@ func GetSectionColumns(
 		},
 		{
 			Title:  "󰯢",
-			Width:  utils.IntPtr(4),
+			Width:  new(4),
 			Hidden: reviewStatusLayout.Hidden,
 		},
 		{

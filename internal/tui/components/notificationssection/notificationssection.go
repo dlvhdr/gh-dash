@@ -20,7 +20,6 @@ import (
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/constants"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/context"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/keys"
-	"github.com/dlvhdr/gh-dash/v4/internal/utils"
 )
 
 const SectionType = "notification"
@@ -453,21 +452,21 @@ func GetSectionColumns(ctx *context.ProgramContext) []table.Column {
 	return []table.Column{
 		{
 			Title: "Type",
-			Width: utils.IntPtr(6), // Type icon
+			Width: new(6), // Type icon
 			Align: func() *lipgloss.Position { p := lipgloss.Center; return &p }(),
 		},
 		{
 			Title: "Title",
-			Grow:  utils.BoolPtr(true), // 3-line title block (includes bookmark icon)
+			Grow:  new(true), // 3-line title block (includes bookmark icon)
 		},
 		{
 			Title: "Activity",
-			Width: utils.IntPtr(10), // Comments count with icon
+			Width: new(10), // Comments count with icon
 			Align: func() *lipgloss.Position { p := lipgloss.Right; return &p }(),
 		},
 		{
-			Title: "󱦻    ",          // Trailing padding to center when right-aligned
-			Width: utils.IntPtr(12), // Updated at (e.g., "12mo ago")
+			Title: "󱦻    ", // Trailing padding to center when right-aligned
+			Width: new(12), // Updated at (e.g., "12mo ago")
 			Align: func() *lipgloss.Position { p := lipgloss.Right; return &p }(),
 		},
 	}

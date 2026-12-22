@@ -7,6 +7,7 @@ import (
 	log "charm.land/log/v2"
 
 	"github.com/dlvhdr/gh-dash/v4/internal/config"
+	"github.com/dlvhdr/gh-dash/v4/internal/format"
 )
 
 type NotificationKeyMap struct {
@@ -101,7 +102,7 @@ func rebindNotificationKeys(keys []config.Keybinding) error {
 			if notifKey.Command != "" {
 				name := notifKey.Name
 				if notifKey.Name == "" {
-					name = config.TruncateCommand(notifKey.Command)
+					name = format.TruncateCommand(notifKey.Command)
 				}
 
 				customBinding := key.NewBinding(
