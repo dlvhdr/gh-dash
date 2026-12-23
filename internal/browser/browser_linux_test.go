@@ -1,4 +1,4 @@
-package utils
+package browser
 
 import (
 	"os"
@@ -10,11 +10,11 @@ import (
 	"time"
 )
 
-// TestOpenInBrowserIsSilentAndDoesNotBlock simulates a browser launcher that
+// TestOpenIsSilentAndDoesNotBlock simulates a browser launcher that
 // writes to stdout/stderr and leaves a long-lived child (like Chrome does)
 // holding those file descriptors. Nothing should reach our stdout/stderr, and
-// OpenInBrowser should return as soon as the launcher itself exits. See #942.
-func TestOpenInBrowserIsSilentAndDoesNotBlock(t *testing.T) {
+// Open should return as soon as the launcher itself exits. See #942.
+func TestOpenIsSilentAndDoesNotBlock(t *testing.T) {
 	bin := t.TempDir()
 	pidFile := filepath.Join(bin, "child.pid")
 	script := "#!/bin/sh\n" +
@@ -55,11 +55,11 @@ func TestOpenInBrowserIsSilentAndDoesNotBlock(t *testing.T) {
 	}
 
 	start := time.Now()
-	if err := OpenInBrowser("https://github.com/dlvhdr/gh-dash"); err != nil {
-		t.Fatalf("OpenInBrowser: %v", err)
+	if err := Open("https://github.com/dlvhdr/gh-dash"); err != nil {
+		t.Fatalf("Open: %v", err)
 	}
 	if d := time.Since(start); d > 5*time.Second {
-		t.Fatalf("OpenInBrowser blocked on the browser's child process for %s", d)
+		t.Fatalf("Open blocked on the browser's child process for %s", d)
 	}
 
 	got, _ := os.ReadFile(out.Name())

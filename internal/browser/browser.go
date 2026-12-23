@@ -1,4 +1,6 @@
-package utils
+// Package browser opens URLs in the user's web browser without letting the
+// launcher's or browser's output corrupt the TUI.
+package browser
 
 import (
 	"io"
@@ -6,7 +8,7 @@ import (
 	"sync"
 
 	cliBrowser "github.com/cli/browser"
-	"github.com/cli/go-gh/v2/pkg/browser"
+	ghbrowser "github.com/cli/go-gh/v2/pkg/browser"
 )
 
 var (
@@ -39,9 +41,9 @@ func silenceBrowserOutput() {
 	})
 }
 
-// OpenInBrowser opens url in the user's browser, discarding any output from
+// Open opens url in the user's browser, discarding any output from
 // the launcher or browser.
-func OpenInBrowser(url string) error {
+func Open(url string) error {
 	silenceBrowserOutput()
-	return browser.New("", devNull, devNull).Browse(url)
+	return ghbrowser.New("", devNull, devNull).Browse(url)
 }

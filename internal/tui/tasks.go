@@ -8,9 +8,9 @@ import (
 
 	tea "charm.land/bubbletea/v2"
 
+	"github.com/dlvhdr/gh-dash/v4/internal/browser"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/constants"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/context"
-	"github.com/dlvhdr/gh-dash/v4/internal/utils"
 )
 
 func (m *Model) openBrowser() tea.Cmd {
@@ -31,7 +31,7 @@ func (m *Model) openBrowser() tea.Cmd {
 				Err:    errors.New("current selection doesn't have a URL"),
 			}
 		}
-		err := utils.OpenInBrowser(currRow.GetUrl())
+		err := browser.Open(currRow.GetUrl())
 		return constants.TaskFinishedMsg{TaskId: taskId, Err: err}
 	}
 	return tea.Batch(startCmd, openCmd)
