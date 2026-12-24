@@ -3,14 +3,13 @@ package notificationssection
 import (
 	"errors"
 	"fmt"
-	"io"
 	"os"
 	"os/exec"
 	"strings"
 
 	tea "charm.land/bubbletea/v2"
-	"github.com/cli/go-gh/v2/pkg/browser"
 
+	"github.com/dlvhdr/gh-dash/v4/internal/browser"
 	"github.com/dlvhdr/gh-dash/v4/internal/data"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/common"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/constants"
@@ -240,11 +239,7 @@ func (m *Model) openInBrowser() tea.Cmd {
 			}
 		},
 		func() tea.Msg {
-			// Discard the launcher's stdout/stderr so any noise (e.g. GTK /
-			// GVFS warnings from xdg-open / gnome-open) does not leak into
-			// the TUI's terminal and corrupt the display. See #829, #584, #679.
-			b := browser.New("", io.Discard, io.Discard)
-			err := b.Browse(notificationUrl)
+			err := browser.Open(notificationUrl)
 			if err != nil {
 				return constants.ErrMsg{Err: err}
 			}
