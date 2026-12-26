@@ -152,7 +152,7 @@ tasks:
       STEEP_EXPORT_DIR: ./.artifacts
       DEBUG: true
     cmds:
-      - gotip --rerun -- -count=1
+      - gotip --rerun -- -count=1 {{.CLI_ARGS}}
 
   test:steep:inspect:
     desc: Inspect a steep cast file
