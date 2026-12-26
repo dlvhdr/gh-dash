@@ -11,7 +11,7 @@ import (
 
 	"github.com/dlvhdr/gh-dash/v4/internal/format"
 	"github.com/dlvhdr/gh-dash/v4/internal/git"
-	ansi1 "github.com/dlvhdr/gh-dash/v4/internal/tui/ansi"
+	ansiutils "github.com/dlvhdr/gh-dash/v4/internal/tui/ansi"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/common"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/components"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/components/table"
@@ -98,7 +98,7 @@ func (pr *PullRequest) renderNumComments() string {
 
 	// The table paints a selected row's background around each cell's content, so a reset between the unresolved
 	// count and the total would clear that background behind the total.
-	unresolvedCount := ansi1.RemoveLastReset(
+	unresolvedCount := ansiutils.RemoveLastReset(
 		lipgloss.NewStyle().
 			Foreground(pr.Ctx.Theme.WarningText).
 			Render(fmt.Sprintf("%d", unresolved)),
@@ -256,10 +256,12 @@ func (pr *PullRequest) renderExtendedTitle(isSelected bool) string {
 			Background(pr.Ctx.Theme.SelectedBackground)
 	}
 
-	author := baseStyle.Bold(true).Render(fmt.Sprintf("@%s",
-		pr.Data.Primary.GetAuthor(pr.Ctx.Theme, pr.ShowAuthorIcon)))
-	top := lipgloss.JoinHorizontal(lipgloss.Top, pr.Data.Primary.Repository.NameWithOwner,
-		fmt.Sprintf(" #%d by %s", pr.Data.Primary.Number, author))
+	author := ansiutils.RemoveLastReset(baseStyle.Bold(true).Render(fmt.Sprintf("@%s",
+		pr.Data.Primary.GetAuthor(pr.Ctx.Theme, pr.ShowAuthorIcon))))
+	top := ansiutils.RemoveLastReset(
+		lipgloss.JoinHorizontal(lipgloss.Top, pr.Data.Primary.Repository.NameWithOwner,
+			fmt.Sprintf(" #%d by %s", pr.Data.Primary.Number, author)),
+	)
 	branchHidden := pr.Ctx.Config.Defaults.Layout.Prs.Base.Hidden
 	if branchHidden == nil || !*branchHidden {
 		branch := baseStyle.Render(pr.Data.Primary.HeadRefName)
@@ -273,14 +275,13 @@ func (pr *PullRequest) renderExtendedTitle(isSelected bool) string {
 		}
 	}
 	width := titleColumn.ComputedWidth - 1
-	top = baseStyle.Foreground(pr.Ctx.Theme.SecondaryText).
-		Width(width).
+	top = ansiutils.RemoveLastReset(ansi.Truncate(baseStyle.Foreground(pr.Ctx.Theme.SecondaryText).
 		Height(1).
 		MaxHeight(1).
-		Render(top)
+		Render(top), width-1, constants.Ellipsis))
 
 	// Need to remove the last reset to prevent the selected row background from stopping.
-	title = ansi1.RemoveLastReset(ansi.Truncate(baseStyle.Foreground(pr.Ctx.Theme.PrimaryText).
+	title = ansiutils.RemoveLastReset(ansi.Truncate(baseStyle.Foreground(pr.Ctx.Theme.PrimaryText).
 		Bold(true).
 		Height(1).
 		MaxHeight(1).
