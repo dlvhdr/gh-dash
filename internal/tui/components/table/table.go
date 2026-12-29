@@ -354,6 +354,16 @@ func (m *Model) renderRow(rowId int, headerColumns []string) string {
 			}
 			renderedCol = strings.Join(renderedLines, "\n")
 		} else {
+			// For single-line cells, truncate by terminal display width before
+			// applying lipgloss Width/MaxHeight so long tokens without spaces
+			// (such as CJK titles) are not word-wrapped onto a clipped second line.
+			if colHeight == 1 && lipgloss.Width(col) > contentWidth {
+				tail := constants.Ellipsis
+				if contentWidth <= lipgloss.Width(tail) {
+					tail = ""
+				}
+				col = ansi.Truncate(col, contentWidth, tail)
+			}
 			cellStyle := style.
 				Width(colWidth).
 				MaxWidth(colWidth).
