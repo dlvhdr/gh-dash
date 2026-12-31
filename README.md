@@ -71,6 +71,7 @@ Thank you to all past and existing sponsors! 🙏🏽
 
 <p align="center">
 <a href="https://purajit.com?utm_source=dlvhdr&utm_medium=sponsor&utm_campaign=homepage&utm_content=github" target="_blank" rel="noopener sponsored" ><img src="https://avatars.githubusercontent.com/u/7026198?s=40&u=5b76b661dba1677a00ae40a83f19c42250b81f5a&v=4" alt="purajit" width="40"/></a>&nbsp;&nbsp;
+<a href="https://vibedoctor.io?utm_source=dlvhdr&utm_medium=sponsor&utm_campaign=homepage&utm_content=github" target="_blank" rel="noopener sponsored" ><img src="https://avatars.githubusercontent.com/u/276422340?s=40&u=b690177ae23ff72a469e9d7cfac00fffb7bae7f8&v=4" alt="VibeDoctor" width="40"/></a>&nbsp;&nbsp;
 </p>
 
 <!-- sponsors:end -->
